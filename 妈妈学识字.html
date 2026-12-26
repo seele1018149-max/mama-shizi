@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FF8A2B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>妈妈学识字</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" async></script>
+<style>
+:root{
+  --bg:#FFF6E9; --card:#fff; --ink:#3a2a1a; --sub:#8a7560;
+  --pri:#FF8A2B; --pri2:#FF6A00; --ok:#22B35E; --bad:#E5533D; --blue:#3D8BFD; --purple:#8E5CF7;
+  --line:#F0D9BD; --r:22px; --k:1;
+  --emoji:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  --kai:"LXGW WenKai Screen","KaiTi","STKaiti","楷体",serif;
+  --ui:"MiSans","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow-x:hidden}
+body{font-family:var(--ui);color:var(--ink);font-size:calc(20px*var(--k));user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.emo{font-family:var(--emoji);line-height:1}
+.kai{font-family:var(--kai)}
+
+/* 顶部栏 */
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;background:var(--bg);z-index:10}
+.bar .back{display:flex;align-items:center;gap:4px;background:#fff;border-radius:40px;padding:9px 16px 9px 12px;font-size:calc(19px*var(--k));font-weight:700;box-shadow:0 3px 0 var(--line);flex:none}
+.bar .back .emo{font-size:24px}
+.bar h2{flex:1;font-size:calc(22px*var(--k));text-align:center;margin-right:76px}
+.prog{display:flex;gap:3px;flex:1;margin-left:4px}
+.prog i{flex:1;height:10px;border-radius:8px;background:#F1DFC7}
+.prog i.on{background:var(--pri)}
+.prog i.cur{background:#FFC28F}
+
+/* 首页 */
+.home{padding:16px 16px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.hello{display:flex;align-items:center;gap:12px}
+.hello .emo{font-size:52px}
+.hello h1{font-size:calc(28px*var(--k));font-weight:800}
+.hello p{color:var(--sub);font-size:calc(16px*var(--k));margin-top:2px}
+.gear{margin-left:auto;font-size:24px;width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--line);opacity:.8}
+.chips{display:flex;gap:10px}
+.chip{flex:1;background:#fff;border-radius:18px;padding:10px 6px;text-align:center;box-shadow:0 3px 0 var(--line)}
+.chip b{display:block;font-size:calc(28px*var(--k));color:var(--pri2)}
+.chip span{font-size:calc(15px*var(--k));color:var(--sub)}
+.big{display:flex;align-items:center;gap:16px;width:100%;border-radius:26px;padding:18px 20px;color:#fff;text-align:left;box-shadow:0 7px 0 rgba(0,0,0,.14);transition:transform .08s}
+.big:active,.btn:active,.opt:active,.mcard:active,.wpill:active,.tchip:active{transform:translateY(3px)}
+.big .emo{font-size:50px;flex:none}
+.big b{display:block;font-size:calc(29px*var(--k));letter-spacing:2px}
+.big small{display:block;font-size:calc(16px*var(--k));opacity:.95;margin-top:3px}
+.big .badge{margin-left:auto;background:#fff;color:var(--bad);font-weight:800;border-radius:30px;padding:4px 14px;font-size:calc(22px*var(--k))}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big2 .big{flex-direction:column;align-items:flex-start;gap:6px;padding:15px}
+.big2 .big .emo{font-size:40px}
+.big2 .big b{font-size:calc(24px*var(--k));letter-spacing:1px}
+.big2 .big small{font-size:calc(14px*var(--k))}
+.c1{background:linear-gradient(135deg,#FF9F43,#FF6A00)}
+.c2{background:linear-gradient(135deg,#34C77B,#16A05A)}
+.c3{background:linear-gradient(135deg,#5AA2FF,#2F6FE0)}
+.c4{background:linear-gradient(135deg,#B08BFF,#7C4DEB)}
+.c5{background:linear-gradient(135deg,#FF7AA2,#E84A7F)}
+
+/* 通用按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;padding:14px 22px;font-size:calc(22px*var(--k));font-weight:800;background:var(--pri);color:#fff;box-shadow:0 6px 0 var(--pri2);min-height:60px}
+.btn .emo{font-size:26px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}
+.btn.green{background:var(--ok);box-shadow:0 6px 0 #148a46}
+.btn.blue{background:var(--blue);box-shadow:0 6px 0 #2563c9}
+.btn.wide{width:100%}
+.btn.lock{background:#D9CEBF;color:#8D7E6D;box-shadow:0 4px 0 #C4B7A5;cursor:not-allowed}
+.btn.lock:active{transform:none}
+.btn.pulse{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.foot{padding:10px 16px 18px;display:flex;gap:12px;margin-top:auto}
+.foot .btn{flex:1}
+.foot .btn.sm{flex:0 0 88px;padding:14px 8px}
+
+/* 学习卡片 */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:4px 16px;gap:10px}
+.card{width:100%;background:var(--card);border-radius:28px;padding:14px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--line);position:relative}
+.tag{position:absolute;left:14px;top:12px;background:#FFF0DF;color:var(--pri2);font-weight:800;border-radius:20px;padding:4px 12px;font-size:15px}
+.utag{position:absolute;right:14px;top:12px;background:#EEF5FF;color:var(--blue);font-weight:700;border-radius:20px;padding:4px 11px;font-size:14px}
+.hztop{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px}
+.tzg{position:relative;width:calc(168px*var(--k));height:calc(168px*var(--k));border:3px solid #E9546B;border-radius:6px;flex:none;
+  background:
+   linear-gradient(to right,transparent calc(50% - 1px),rgba(233,84,107,.35) calc(50% - 1px),rgba(233,84,107,.35) calc(50% + 1px),transparent calc(50% + 1px)),
+   linear-gradient(to bottom,transparent calc(50% - 1px),rgba(233,84,107,.35) calc(50% - 1px),rgba(233,84,107,.35) calc(50% + 1px),transparent calc(50% + 1px)),
+   linear-gradient(45deg,transparent calc(50% - 1px),rgba(233,84,107,.18) 50%,transparent calc(50% + 1px)),
+   linear-gradient(-45deg,transparent calc(50% - 1px),rgba(233,84,107,.18) 50%,transparent calc(50% + 1px)),#fff;
+  display:flex;align-items:center;justify-content:center}
+.tzg .hz{font-family:var(--kai);font-size:calc(136px*var(--k));line-height:1}
+.py{font-size:calc(40px*var(--k));font-weight:800;color:var(--pri2);letter-spacing:2px;font-family:var(--ui)}
+.word{font-size:calc(38px*var(--k));font-family:var(--kai);display:flex;gap:4px;margin-top:2px}
+ruby{ruby-position:over}
+rt{font-family:var(--ui);font-size:.46em;color:var(--blue);font-weight:700}
+.word ruby{padding:0 3px}
+.word ruby.me,.wpill ruby.me{color:var(--bad)}
+.wpills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin-top:4px}
+.wpill{background:#FFF8EE;border:2px solid #F3D9BA;border-radius:18px;padding:7px 11px 5px;font-family:var(--kai);font-size:calc(27px*var(--k));display:inline-flex;align-items:flex-end;gap:1px;box-shadow:0 3px 0 #F0D9BD}
+.wpill rt{font-size:.46em}
+.wpill:active{background:#FFEAD0}
+.wtip{font-size:15px;color:var(--sub);margin-top:2px;text-align:center}
+
+/* 四线三格 */
+.sxg{width:100%;max-width:340px;height:calc(168px*var(--k));display:flex;align-items:center;justify-content:center;margin-top:34px;border-radius:8px;
+  background:linear-gradient(to bottom,transparent 19%,#8ab8ff 19%,#8ab8ff 20.5%,transparent 20.5%,transparent 43%,#8ab8ff 43%,#8ab8ff 44.5%,transparent 44.5%,transparent 67%,#E9546B 67%,#E9546B 68.5%,transparent 68.5%,transparent 89%,#8ab8ff 89%,#8ab8ff 90.5%,transparent 90.5%),#fff}
+.sxg span{font-size:calc(118px*var(--k));font-weight:700;line-height:1;transform:translateY(-6px);font-family:var(--ui)}
+.hint{font-size:calc(22px*var(--k));text-align:center;line-height:1.5}
+.hint em{font-style:normal;color:var(--pri2);font-weight:800}
+.say{font-size:calc(21px*var(--k));padding:11px 22px;min-height:52px}
+
+/* 拼读 & 声调对比 */
+.spell{display:flex;align-items:center;gap:7px;font-weight:800;margin-top:34px}
+.spell .p{min-width:74px;height:86px;padding:0 10px;border-radius:20px;background:#EEF4FF;color:var(--blue);font-size:calc(46px*var(--k));display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 #cfe0ff}
+.spell .p.f{background:#FFF0DF;color:var(--pri2);box-shadow:0 5px 0 #ffd9b3}
+.spell .p.r{background:#E7F8EE;color:var(--ok);box-shadow:0 5px 0 #bfe9cf}
+.spell .op{font-size:32px;color:var(--sub)}
+.tbar{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.tchip{background:#F6F0FF;border:2px solid #D9C8FF;border-radius:16px;padding:7px 12px;display:flex;flex-direction:column;align-items:center;min-width:74px;box-shadow:0 3px 0 #E1D4FF}
+.tchip.cur{background:#FFF0DF;border-color:var(--pri);box-shadow:0 3px 0 #FFD3A8}
+.tchip i{font-style:normal;font-size:19px;font-weight:800;color:var(--purple)}
+.tchip.cur i{color:var(--pri2)}
+.tchip b{font-family:var(--kai);font-size:28px;font-weight:400}
+
+/* 题目 */
+.ask{font-size:calc(24px*var(--k));font-weight:800;display:flex;align-items:center;gap:8px;text-align:center;justify-content:center;flex-wrap:wrap}
+.ear{font-size:calc(72px*var(--k));width:calc(136px*var(--k));height:calc(136px*var(--k));border-radius:50%;background:#fff;box-shadow:0 7px 0 var(--line);animation:pulse 1.6s infinite}
+.opts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:12px;width:100%}
+.opt{background:#fff;border-radius:24px;min-height:calc(120px*var(--k));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 var(--line);font-size:calc(62px*var(--k));border:4px solid transparent;transition:transform .08s}
+.opt.hz{font-family:var(--kai);font-size:calc(82px*var(--k))}
+.opt.pys{font-size:calc(44px*var(--k));font-weight:800;color:var(--blue)}
+.opt.stxt{font-family:var(--kai);font-size:calc(27px*var(--k));padding:10px;min-height:calc(86px*var(--k));line-height:1.3}
+.opts.col1{grid-template-columns:1fr}
+.opt.ok{border-color:var(--ok);background:#E7F8EE;animation:pop .4s}
+.opt.no{opacity:.35;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.show{font-family:var(--kai);font-size:calc(138px*var(--k));line-height:1.1;background:#fff;border-radius:28px;padding:12px 42px;box-shadow:0 6px 0 var(--line)}
+
+/* 写字（汉字田字格 + 拼音四线三格） */
+.reps{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.rep{background:#fff;border:2px solid var(--line);border-radius:20px;padding:4px 12px;font-size:16px;font-weight:800;color:var(--sub)}
+.rep.now{border-color:var(--pri);color:var(--pri2);background:#FFF3E4}
+.rep.ok{border-color:var(--ok);color:#fff;background:var(--ok)}
+.write{position:relative;width:min(78vw,286px);height:min(78vw,286px);border:3px solid #E9546B;border-radius:8px;overflow:hidden;
+  background:
+   linear-gradient(to right,transparent calc(50% - 1px),rgba(233,84,107,.3) calc(50% - 1px),rgba(233,84,107,.3) calc(50% + 1px),transparent calc(50% + 1px)),
+   linear-gradient(to bottom,transparent calc(50% - 1px),rgba(233,84,107,.3) calc(50% - 1px),rgba(233,84,107,.3) calc(50% + 1px),transparent calc(50% + 1px)),#fff}
+.write.pypad{width:min(90vw,356px);height:190px;border-color:#8ab8ff;
+  background:linear-gradient(to bottom,transparent 19%,#8ab8ff 19%,#8ab8ff 20.5%,transparent 20.5%,transparent 43%,#8ab8ff 43%,#8ab8ff 44.5%,transparent 44.5%,transparent 67%,#E9546B 67%,#E9546B 68.5%,transparent 68.5%,transparent 89%,#8ab8ff 89%,#8ab8ff 90.5%,transparent 90.5%),#fff}
+.write canvas,.write #hw,.write #hw svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.wstatus{font-size:18px;font-weight:800;color:var(--blue);min-height:26px;text-align:center}
+.wstatus.ok{color:var(--ok)}
+.wstatus.err{color:var(--bad)}
+.row{display:flex;gap:10px;width:100%}
+.row .btn{flex:1;font-size:calc(19px*var(--k));padding:11px 8px;min-height:52px}
+
+/* 短句 & 句子练写 */
+.sent{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;margin:34px 0 4px}
+.sent button{background:#FFF8EF;border:2px solid #F3D9BA;border-radius:16px;padding:6px 6px 4px;font-family:var(--kai);font-size:calc(38px*var(--k));box-shadow:0 3px 0 var(--line)}
+.sent button:active{background:#FFE7CA;transform:translateY(2px)}
+.sstrip{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:18px;padding:8px 12px;width:100%;box-shadow:0 3px 0 var(--line)}
+.sstrip span{font-family:var(--kai);font-size:26px;padding:2px 5px;border-radius:10px;color:var(--sub)}
+.sstrip span.cur{background:#FFE7C7;color:var(--pri2);font-weight:700;outline:2px solid var(--pri)}
+.sstrip span.done{background:#E3F7EB;color:var(--ok);font-weight:700}
+
+/* 翻牌游戏 */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.mcard{background:#fff;border-radius:22px;height:calc(110px*var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 var(--line);border:4px solid transparent;transition:transform .08s,background .2s}
+.mcard.back{background:linear-gradient(135deg,#FFAF60,#FF8524);color:#fff;font-size:44px;box-shadow:0 6px 0 var(--pri2)}
+.mcard.open{border-color:var(--blue);background:#EEF5FF}
+.mcard.done{border-color:var(--ok);background:#E7F8EE;opacity:.75}
+.mcard .mc{font-family:var(--kai);font-size:calc(58px*var(--k));line-height:1}
+.mcard .mp{font-size:calc(38px*var(--k));color:var(--blue);font-weight:800}
+
+/* 完成 */
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+.done .stars{font-size:74px;letter-spacing:6px}
+.done .stars span{display:inline-block;animation:drop .6s both}
+.done .stars span:nth-child(2){animation-delay:.25s}.done .stars span:nth-child(3){animation-delay:.5s}
+@keyframes drop{from{transform:translateY(-80px) scale(.3);opacity:0}}
+.done h1{font-size:calc(34px*var(--k))}
+.done .got{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.done .got span{background:#fff;border-radius:16px;padding:6px 14px;font-size:calc(34px*var(--k));font-family:var(--kai);box-shadow:0 4px 0 var(--line)}
+
+/* 课程目录 & 分类标签 */
+.tabs{display:flex;gap:8px;padding:4px 16px 8px;position:sticky;top:58px;background:var(--bg);z-index:9}
+.tabs button{flex:1;background:#fff;border-radius:20px;padding:10px 4px;font-size:calc(17px*var(--k));font-weight:800;color:var(--sub);box-shadow:0 3px 0 var(--line)}
+.tabs button.on{background:var(--pri);color:#fff;box-shadow:0 3px 0 var(--pri2)}
+.qchips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.qchips::-webkit-scrollbar{display:none}
+.qchips button{flex:none;background:#fff;border-radius:20px;padding:8px 14px;font-size:16px;font-weight:700;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.qchips button.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 #2563c9}
+.list{padding:2px 16px 32px;display:flex;flex-direction:column;gap:11px}
+.sec{font-size:calc(20px*var(--k));font-weight:800;color:var(--sub);margin:12px 4px 2px;display:flex;align-items:center;gap:8px}
+.les{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:13px 14px;box-shadow:0 4px 0 var(--line);text-align:left;width:100%}
+.les .no{flex:none;width:50px;height:50px;border-radius:50%;background:#FFF0DF;color:var(--pri2);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.les.fin .no{background:var(--ok);color:#fff}
+.les.next{outline:4px solid var(--pri);animation:pulse 1.6s infinite}
+.les b{display:block;font-size:calc(20px*var(--k))}
+.les small{display:block;font-size:calc(17px*var(--k));color:var(--sub);margin-top:3px;font-family:var(--kai);letter-spacing:2px}
+.les .st{margin-left:auto;font-size:18px;flex:none}
+
+/* 字库 & 弹窗 */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 16px 26px}
+.grid button{background:#fff;border-radius:16px;padding:6px 0;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center}
+.grid button i{font-style:normal;font-size:14px;color:var(--blue);font-weight:700}
+.grid button b{font-family:var(--kai);font-size:calc(35px*var(--k));font-weight:400}
+.grid button.weak{background:#FFF0EC}
+.statbox{margin:4px 16px 10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.statbox div{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.statbox b{display:block;font-size:calc(36px*var(--k));color:var(--pri2)}
+.statbox span{color:var(--sub);font-size:calc(16px*var(--k))}
+.modal{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:40}
+.modal .box{width:100%;max-width:420px;background:var(--bg);border-radius:28px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+
+/* 设置 */
+.set{padding:6px 16px 32px;display:flex;flex-direction:column;gap:14px}
+.set .item{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 0 var(--line)}
+.set .item>b{display:block;font-size:20px;margin-bottom:10px}
+.set .item p{font-size:15px;color:var(--sub);margin-top:8px;line-height:1.5}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:82px;padding:11px 6px;border-radius:14px;background:#F6EEE4;font-size:17px;font-weight:700}
+.seg button.on{background:var(--pri);color:#fff}
+.ta{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;font-size:15px;font-family:inherit;background:#FFFBF5;color:var(--ink)}
+
+/* 启动页 & 提示 */
+.splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px;text-align:center}
+.splash .emo{font-size:108px}
+.splash h1{font-size:44px;font-family:var(--kai);letter-spacing:6px}
+.splash p{color:var(--sub);font-size:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:rgba(40,30,20,.9);color:#fff;padding:13px 22px;border-radius:30px;font-size:19px;z-index:60;pointer-events:none;animation:fade 2.2s both;white-space:nowrap}
+@keyframes fade{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+.fly{position:fixed;font-size:44px;pointer-events:none;z-index:60;animation:fly 1.4s ease-out forwards;font-family:var(--emoji)}
+@keyframes fly{to{transform:translateY(-60vh) rotate(260deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ====================== 课程数据 ====================== */
+// 拼音：符号|读音字|读音拼音|提示|朗读
+const PY_ROWS = `
+a|啊|ā|张大嘴巴，平平地读 a|啊，张大嘴巴，啊，啊，啊
+o|喔|ō|嘴巴圆圆，像公鸡打鸣 o|喔，嘴巴圆圆，喔，喔，喔
+e|鹅|é|嘴巴扁扁，大白鹅的 e|鹅，嘴巴扁扁，大白鹅的鹅
+i|衣|yī|牙齿对齐，衣服的 i|衣，牙齿对齐，衣服的衣
+u|乌|wū|嘴巴突出，乌鸦的 u|乌，嘴巴突出，乌鸦的乌
+ü|鱼|yú|撮起小嘴，小鱼的 ü|鱼，撮起小嘴，小鱼的鱼
+mā|妈|mā|第一声（阴平）：平平的 ——|妈，一声平，平平的，妈妈的妈
+má|麻|má|第二声（阳平）：往上扬 ↗|麻，二声扬，往上扬，麻绳的麻
+mǎ|马|mǎ|第三声（上声）：先下再上 ✓|马，三声拐弯，先下再上，小马的马
+mà|骂|mà|第四声（去声）：往下降 ↘|骂，四声降，干脆往下降，骂人的骂
+yī|衣|yī|第一声：平平的 ——（衣服）|衣，一声平，衣服的衣
+yí|姨|yí|第二声：往上扬 ↗（阿姨）|姨，二声扬，阿姨的姨
+yǐ|椅|yǐ|第三声：先下再上 ✓（椅子）|椅，三声拐弯，椅子的椅
+yì|亿|yì|第四声：往下降 ↘（一亿）|亿，四声降，一亿的亿
+b|玻|bō|玻璃的“玻”，双唇轻轻碰开|玻，玻璃的玻
+p|坡|pō|山坡的“坡”，送一口气读出来|坡，山坡的坡
+m|摸|mō|摸一摸的“摸”，双唇闭拢鼻出气|摸，摸一摸的摸
+f|佛|fó|佛像的“佛”，上牙轻碰下唇|佛，佛像的佛
+d|得|dé|得到的“得”，舌尖轻弹上牙床|得，得到的得
+t|特|tè|特别的“特”，舌尖弹开送一口气|特，特别的特
+n|讷|nè|像个门洞 n，舌尖抵住鼻出气|讷，讷，门洞的讷
+l|勒|lè|像根小棍 l，舌尖弹开两边出气|勒，勒，小棍的勒
+g|鸽|gē|鸽子的“鸽”，舌根抬起轻读|鸽，鸽子的鸽
+k|蝌|kē|蝌蚪的“蝌”，舌根送一口气|蝌，蝌蚪的蝌
+h|喝|hē|喝水的“喝”，像哈一口气|喝，喝水的喝
+j|鸡|jī|小鸡的“鸡”，舌面前部轻读|鸡，小鸡的鸡
+q|七|qī|数字“七”，送一口气读出来|七，数字七
+x|西|xī|西瓜的“西”，气流轻轻擦出|西，西瓜的西
+zh|蜘|zhī|蜘蛛的“蜘”，舌头翘起来读|蜘，翘舌音，蜘蛛的蜘
+ch|吃|chī|吃饭的“吃”，翘舌送一口气|吃，翘舌音，吃饭的吃
+sh|狮|shī|狮子的“狮”，翘舌轻轻擦出|狮，翘舌音，狮子的狮
+r|日|rì|日出的“日”，翘舌声带振动|日，翘舌音，日出的日
+z|字|zì|写字的“字”，舌头放平读|字，平舌音，写字的字
+c|刺|cì|刺猬的“刺”，平舌送一口气|刺，平舌音，刺猬的刺
+s|丝|sī|蚕丝的“丝”，平舌轻轻擦出|丝，平舌音，蚕丝的丝
+y|衣|yī|大 y 和 i 读音一样（衣服）|衣，大一，和衣服的衣读音一样
+w|乌|wū|大 w 和 u 读音一样（乌鸦）|乌，大乌，和乌鸦的乌读音一样
+ai|爱|ài|由 a 滑到 i，爱心的“爱”|爱，爱心的爱，买菜的爱
+ei|杯|bēi|由 e 滑到 i，杯子的“杯”|杯，杯子的杯，被子的杯
+ui|水|shuǐ|由 u 滑到 i，喝水的“水”|水，喝水的水，退货的微
+ao|猫|māo|由 a 滑到 o，小猫的“猫”|猫，小猫的猫，棉袄的袄
+ou|狗|gǒu|由 o 滑到 u，小狗的“狗”|狗，小狗的狗，收货的欧
+iu|牛|niú|由 i 滑到 u，小牛的“牛”|牛，小牛的牛，物流的优
+ie|叶|yè|由 i 滑到 e，树叶的“叶”|叶，树叶的叶，鞋子的耶
+üe|月|yuè|由 ü 滑到 e，月亮的“月”|月，月亮的月，约好的约
+er|耳|ěr|舌头卷起来，耳朵的“耳”|耳，卷舌音，耳朵的耳
+an|山|shān|前鼻音，大山的“山”|山，前鼻音，大山的山
+en|门|mén|前鼻音，大门的“门”|门，前鼻音，大门的门
+in|林|lín|前鼻音，树林的“林”|林，前鼻音，微信的因
+un|春|chūn|前鼻音，春天的“春”|春，前鼻音，存款的温
+ün|云|yún|前鼻音，白云的“云”|云，前鼻音，白云的云
+ang|羊|yáng|后鼻音，小羊的“羊”|羊，后鼻音，转账的昂
+eng|灯|dēng|后鼻音，电灯的“灯”|灯，后鼻音，电灯的灯
+ing|星|xīng|后鼻音，星星的“星”|星，后鼻音，评价的英
+ong|虫|chóng|后鼻音，虫子的“虫”|虫，后鼻音，红包的翁`;
+
+// 拼读与声调区别：[课名, 内容(声母|韵母|音节|字|词|同音不同调对比)]
+const SP_UNITS = [
+['声调区分（一）mā má mǎ mà',`
+m|a|mā|妈|妈妈|mā:妈,má:麻,mǎ:马,mà:骂
+m|a|má|麻|发麻|mā:妈,má:麻,mǎ:马,mà:骂
+m|a|mǎ|马|马路|mā:妈,má:麻,mǎ:马,mà:骂
+m|a|mà|骂|骂人|mā:妈,má:麻,mǎ:马,mà:骂`],
+['声调区分（二）买和卖 · 推和退',`
+m|ai|mǎi|买|买菜|māi:掰,mái:埋,mǎi:买,mài:卖
+m|ai|mài|卖|卖家|māi:掰,mái:埋,mǎi:买,mài:卖
+t|ui|tuī|推|推门|tuī:推,tuí:颓,tuǐ:腿,tuì:退
+t|ui|tuǐ|腿|大腿|tuī:推,tuí:颓,tuǐ:腿,tuì:退
+t|ui|tuì|退|退货|tuī:推,tuí:颓,tuǐ:腿,tuì:退`],
+['声调区分（三）夫服付 · 八和爸',`
+f|u|fū|夫|夫妻|fū:夫,fú:服,fǔ:府,fù:付
+f|u|fú|服|衣服|fū:夫,fú:服,fǔ:府,fù:付
+f|u|fù|付|付款|fū:夫,fú:服,fǔ:府,fù:付
+b|a|bā|八|八点|bā:八,bá:拔,bǎ:把,bà:爸
+b|a|bà|爸|爸爸|bā:八,bá:拔,bǎ:把,bà:爸`],
+['声调区分（四）汤糖躺烫',`
+t|ang|tāng|汤|喝汤|tāng:汤,táng:糖,tǎng:躺,tàng:烫
+t|ang|táng|糖|白糖|tāng:汤,táng:糖,tǎng:躺,tàng:烫
+t|ang|tǎng|躺|躺下|tāng:汤,táng:糖,tǎng:躺,tàng:烫
+t|ang|tàng|烫|很烫|tāng:汤,táng:糖,tǎng:躺,tàng:烫`],
+['声调区分（五）水睡 · 单蛋 · 发罚',`
+sh|ui|shuǐ|水|喝水|shuī:虽,shuí:谁,shuǐ:水,shuì:睡
+sh|ui|shuì|睡|睡觉|shuī:虽,shuí:谁,shuǐ:水,shuì:睡
+d|an|dān|单|床单|dān:单,dǎn:胆,dàn:蛋
+d|an|dǎn|胆|胆囊|dān:单,dǎn:胆,dàn:蛋
+d|an|dàn|蛋|鸡蛋|dān:单,dǎn:胆,dàn:蛋`],
+['日常拼读 · 家人和称呼',`
+g|e|gē|哥|哥哥|gē:哥,gé:格,gě:葛,gè:个
+j|ie|jiě|姐|姐姐|jiē:接,jié:节,jiě:姐,jiè:借
+d|i|dì|弟|弟弟|dī:低,dí:笛,dǐ:底,dì:弟
+m|ei|mèi|妹|妹妹|mēi:没,méi:眉,měi:美,mèi:妹
+n|ü|nǚ|女|女儿|nǚ:女,nǜ:怒`],
+['日常拼读 · 买菜和吃喝',`
+m|i|mǐ|米|大米|mī:眯,mí:迷,mǐ:米,mì:密
+c|ai|cài|菜|买菜|cāi:猜,cái:才,cǎi:采,cài:菜
+r|ou|ròu|肉|猪肉|róu:揉,ròu:肉
+h|e|hē|喝|喝水|hē:喝,hé:和,hè:贺
+ch|i|chī|吃|吃饭|chī:吃,chí:迟,chǐ:尺,chì:赤`],
+['抖音拼读（一）挑东西和付款',`
+d|ou|dǒu|抖|抖音|dōu:都,dǒu:抖,dòu:豆
+g|ou|gòu|购|购物|gōu:沟,gǒu:狗,gòu:购
+p|ai|pāi|拍|拍下|pāi:拍,pái:排,pǎi:拍,pài:派
+b|ao|bāo|包|包邮|bāo:包,báo:薄,bǎo:保,bào:报
+k|uan|kuǎn|款|付款|kuān:宽,kuǎn:款`],
+['抖音拼读（二）快递和退货',`
+k|uai|kuài|快|快递|kuāi:块,kuǎi:舀,kuài:快
+sh|ou|shōu|收|收货|shōu:收,shóu:熟,shǒu:手,shòu:售
+sh|ou|shòu|售|售后|shōu:收,shóu:熟,shǒu:手,shòu:售
+k|e|kè|客|客服|kē:科,ké:咳,kě:可,kè:客
+p|ing|píng|评|评价|pīng:乒,píng:评,pǐng:品`],
+['微信拼读 · 扫码和转账',`
+w|ei|wēi|微|微信|wēi:微,wéi:维,wěi:尾,wèi:胃
+x|in|xìn|信|微信|xīn:心,xín:寻,xìn:信
+s|ao|sǎo|扫|扫码|sāo:骚,sǎo:扫,sào:扫
+m|a|mǎ|码|二维码|mā:妈,má:麻,mǎ:码,mà:骂
+zh|ang|zhàng|账|转账|zhāng:章,zhǎng:掌,zhàng:账`],
+['银行水电拼读 · 缴费和防骗',`
+f|ei|fèi|费|水电费|fēi:飞,féi:肥,fěi:匪,fèi:费
+k|a|kǎ|卡|银行卡|kā:咖,kǎ:卡
+m|i|mì|密|密码|mī:眯,mí:迷,mǐ:米,mì:密
+c|un|cún|存|存款|cūn:村,cún:存,cùn:寸
+p|ian|piàn|骗|防骗|piān:偏,pián:便,piàn:骗`],
+['穿衣看病拼读 · 生活高频',`
+ch|uang|chuáng|床|床单|chuāng:窗,chuáng:床,chuǎng:闯,chuàng:创
+x|ie|xié|鞋|鞋子|xiē:些,xié:鞋,xiě:写,xiè:谢
+k|u|kù|裤|裤子|kū:哭,kǔ:苦,kù:裤
+w|ei|wèi|胃|胃痛|wēi:微,wéi:维,wěi:尾,wèi:胃
+y|ao|yào|药|吃药|yāo:腰,yáo:摇,yǎo:咬,yào:药`]
+];
+
+// 识字：[单元名, 图标, 分组, 内容] — 26单元450字，每字3个常用词组
+const HZ_UNITS = [
+['数字和钱','🔢','基础',`
+一|yī|一个:yī gè/第一:dì yī/一天:yī tiān
+二|èr|二十:èr shí/第二:dì èr/二月:èr yuè
+三|sān|三天:sān tiān/三十:sān shí/第三:dì sān
+四|sì|四季:sì jì/四十:sì shí/四月:sì yuè
+五|wǔ|五元:wǔ yuán/五斤:wǔ jīn/五月:wǔ yuè
+六|liù|六月:liù yuè/六十:liù shí/六点:liù diǎn
+七|qī|七天:qī tiān/七点:qī diǎn/七十:qī shí
+八|bā|八点:bā diǎn/八月:bā yuè/八十:bā shí
+九|jiǔ|九十:jiǔ shí/九月:jiǔ yuè/九点:jiǔ diǎn
+十|shí|十元:shí yuán/十块:shí kuài/十分:shí fēn
+零|líng|零钱:líng qián/找零:zhǎo líng/零下:líng xià
+百|bǎi|一百:yī bǎi/百岁:bǎi suì/百万:bǎi wàn
+千|qiān|一千:yī qiān/千万:qiān wàn/千克:qiān kè
+万|wàn|一万:yī wàn/万元:wàn yuán/千万:qiān wàn
+元|yuán|十元:shí yuán/一元:yī yuán/元旦:yuán dàn`],
+
+['我和家人','👨‍👩‍👧','基础',`
+人|rén|大人:dà rén/家人:jiā rén/老人:lǎo rén
+我|wǒ|我们:wǒ men/我的:wǒ de/我家:wǒ jiā
+你|nǐ|你好:nǐ hǎo/你们:nǐ men/你的:nǐ de
+他|tā|他们:tā men/他的:tā de/他人:tā rén|他，单人旁的他，说男的，他们的他，他的他
+她|tā|她们:tā men/她的:tā de/她家:tā jiā|她，女字旁的她，说女的，她们的她，她的她
+爸|bà|爸爸:bà ba/老爸:lǎo bà/爸妈:bà mā
+妈|mā|妈妈:mā ma/老妈:lǎo mā/大妈:dà mā
+爷|yé|爷爷:yé ye/大爷:dà ye/姥爷:lǎo ye
+奶|nǎi|奶奶:nǎi nai/牛奶:niú nǎi/酸奶:suān nǎi
+儿|ér|儿子:ér zi/女儿:nǚ ér/婴儿:yīng ér
+女|nǚ|女儿:nǚ ér/女人:nǚ rén/女厕:nǚ cè
+哥|gē|哥哥:gē ge/大哥:dà gē/表哥:biǎo gē
+姐|jiě|姐姐:jiě jie/大姐:dà jiě/姐妹:jiě mèi
+孙|sūn|孙子:sūn zi/孙女:sūn nǚ/外孙:wài sūn
+家|jiā|回家:huí jiā/家人:jiā rén/家里:jiā lǐ`],
+
+['亲戚朋友','🤝','基础',`
+弟|dì|弟弟:dì di/兄弟:xiōng dì/表弟:biǎo dì
+妹|mèi|妹妹:mèi mei/姐妹:jiě mèi/表妹:biǎo mèi
+叔|shū|叔叔:shū shu/大叔:dà shū/二叔:èr shū
+姨|yí|阿姨:ā yí/大姨:dà yí/姨妈:yí mā
+姑|gū|姑姑:gū gu/姑娘:gū niang/大姑:dà gū
+舅|jiù|舅舅:jiù jiu/大舅:dà jiù/舅妈:jiù mā
+婆|pó|婆婆:pó po/外婆:wài pó/老婆:lǎo pó
+公|gōng|外公:wài gōng/公交:gōng jiāo/公园:gōng yuán
+夫|fū|丈夫:zhàng fu/夫妻:fū qī/大夫:dài fu
+妻|qī|妻子:qī zi/夫妻:fū qī/贤妻:xián qī
+孩|hái|孩子:hái zi/小孩:xiǎo hái/男孩:nán hái
+老|lǎo|老人:lǎo rén/老伴:lǎo bàn/养老:yǎng lǎo
+少|shǎo|多少:duō shao/很少:hěn shǎo/少放:shǎo fàng
+朋|péng|朋友:péng you/亲朋:qīn péng/朋友圈:péng you quān
+友|yǒu|朋友:péng you/好友:hǎo yǒu/老友:lǎo yǒu`],
+
+['头脸五官','😊','身体看病',`
+头|tóu|头发:tóu fa/头痛:tóu tòng/枕头:zhěn tou
+脸|liǎn|洗脸:xǐ liǎn/笑脸:xiào liǎn/脸盆:liǎn pén
+眉|méi|眉毛:méi mao/眉头:méi tóu/画眉:huà méi
+眼|yǎn|眼睛:yǎn jing/眼科:yǎn kē/眼药水:yǎn yào shuǐ
+睛|jīng|眼睛:yǎn jing/定睛:dìng jīng/目不转睛:mù bù zhuǎn jīng
+耳|ěr|耳朵:ěr duo/耳鸣:ěr míng/银耳:yín ěr
+鼻|bí|鼻子:bí zi/鼻炎:bí yán/鼻塞:bí sāi
+嘴|zuǐ|嘴巴:zuǐ ba/嘴唇:zuǐ chún/闭嘴:bì zuǐ
+唇|chún|嘴唇:zuǐ chún/唇膏:chún gāo/红唇:hóng chún
+舌|shé|舌头:shé tou/舌苔:shé tāi/口舌:kǒu shé
+牙|yá|牙齿:yá chǐ/牙刷:yá shuā/牙膏:yá gāo
+脖|bó|脖子:bó zi/围脖:wéi bó/脖颈:bó jǐng
+嗓|sǎng|嗓子:sǎng zi/嗓音:sǎng yīn/哑嗓:yǎ sǎng
+喉|hóu|喉咙:hóu lóng/咽喉:yān hóu/润喉:rùn hóu
+额|é|额头:é tóu/金额:jīn é/余额:yú é`],
+
+['身体四肢','💪','身体看病',`
+身|shēn|身体:shēn tǐ/身份证:shēn fèn zhèng/全身:quán shēn
+体|tǐ|身体:shēn tǐ/体检:tǐ jiǎn/体温:tǐ wēn
+肩|jiān|肩膀:jiān bǎng/肩周炎:jiān zhōu yán/双肩:shuāng jiān
+胳|gē|胳膊:gē bo/胳肢窝:gē zhi wō/左胳膊:zuǒ gē bo
+膊|bo|胳膊:gē bo/赤膊:chì bó/右胳膊:yòu gē bo
+手|shǒu|洗手:xǐ shǒu/手机:shǒu jī/手指:shǒu zhǐ
+掌|zhǎng|手掌:shǒu zhǎng/巴掌:bā zhang/鼓掌:gǔ zhǎng
+指|zhǐ|手指:shǒu zhǐ/指甲:zhǐ jia/指头:zhǐ tou
+胸|xiōng|胸口:xiōng kǒu/胸闷:xiōng mèn/拍胸片:pāi xiōng piàn
+背|bèi|后背:hòu bèi/背心:bèi xīn/背痛:bèi tòng
+腰|yāo|腰酸:yāo suān/腰痛:yāo tòng/腰带:yāo dài
+肚|dù|肚子:dù zi/肚脐:dù qí/拉肚子:lā dù zi
+腿|tuǐ|大腿:dà tuǐ/小腿:xiǎo tuǐ/腿疼:tuǐ téng
+膝|xī|膝盖:xī gài/护膝:hù xī/双膝:shuāng xī
+脚|jiǎo|洗脚:xǐ jiǎo/脚底:jiǎo dǐ/脚痛:jiǎo tòng`],
+
+['内脏气血','❤️','身体看病',`
+心|xīn|心脏:xīn zàng/小心:xiǎo xīn/安心:ān xīn
+脏|zàng|心脏:xīn zàng/内脏:nèi zàng/肾脏:shèn zàng|脏，心脏的脏，内脏的脏，肾脏的脏，也念脏乱的脏
+肝|gān|肝脏:gān zàng/护肝:hù gān/脂肪肝:zhī fáng gān
+胆|dǎn|胆囊:dǎn náng/胆结石:dǎn jié shí/大胆:dà dǎn
+脾|pí|脾胃:pí wèi/脾气:pí qi/健脾:jiàn pí
+胃|wèi|胃痛:wèi tòng/养胃:yǎng wèi/胃口:wèi kǒu
+肺|fèi|肺部:fèi bù/肺炎:fèi yán/润肺:rùn fèi
+肾|shèn|肾脏:shèn zàng/补肾:bǔ shèn/肾虚:shèn xū
+肠|cháng|肠胃:cháng wèi/大肠:dà cháng/香肠:xiāng cháng
+脑|nǎo|大脑:dà nǎo/电脑:diàn nǎo/头脑:tóu nǎo
+骨|gǔ|骨头:gǔ tou/排骨:pái gǔ/骨折:gǔ zhé
+皮|pí|皮肤:pí fū/皮鞋:pí xié/肚皮:dù pí
+血|xuè|血压:xuè yā/血糖:xuè táng/抽血:chōu xuè
+汗|hàn|出汗:chū hàn/汗衫:hàn shān/擦汗:cā hàn
+筋|jīn|抽筋:chōu jīn/筋骨:jīn gǔ/皮筋:pí jīn`],
+
+['生病症状','🤒','身体看病',`
+病|bìng|生病:shēng bìng/看病:kàn bìng/病人:bìng rén
+痛|tòng|头痛:tóu tòng/胃痛:wèi tòng/止痛:zhǐ tòng
+疼|téng|心疼:xīn téng/腿疼:tuǐ téng/牙疼:yá téng
+烧|shāo|发烧:fā shāo/烧水:shāo shuǐ/退烧药:tuì shāo yào
+咳|ké|咳嗽:ké sou/干咳:gān ké/止咳:zhǐ ké
+嗽|sòu|咳嗽:ké sou/干嗽:gān sòu/止嗽:zhǐ sòu|嗽，咳嗽的嗽
+痰|tán|化痰:huà tán/咳痰:ké tán/有痰:yǒu tán
+晕|yūn|头晕:tóu yūn/晕车:yūn chē/晕倒:yūn dǎo
+吐|tù|呕吐:ǒu tù/吐痰:tù tán/上吐下泻:shàng tù xià xiè
+泻|xiè|腹泻:fù xiè/止泻:zhǐ xiè/上吐下泻:shàng tù xià xiè
+胀|zhàng|胀气:zhàng qì/肚子胀:dù zi zhàng/肿胀:zhǒng zhàng
+痒|yǎng|发痒:fā yǎng/止痒:zhǐ yǎng/皮肤痒:pí fū yǎng
+肿|zhǒng|红肿:hóng zhǒng/消肿:xiāo zhǒng/水肿:shuǐ zhǒng
+麻|má|发麻:fā má/芝麻:zhī ma/麻木:má mù
+伤|shāng|受伤:shòu shāng/外伤:wài shāng/烫伤:tàng shāng`],
+
+['看病吃药','💊','身体看病',`
+医|yī|医生:yī shēng/医院:yī yuàn/医保:yī bǎo
+院|yuàn|医院:yī yuàn/住院:zhù yuàn/出院:chū yuàn
+药|yào|吃药:chī yào/药店:yào diàn/中药:zhōng yào
+诊|zhěn|门诊:mén zhěn/急诊:jí zhěn/诊所:zhěn suǒ
+挂|guà|挂号:guà hào/挂水:guà shuǐ/挂衣:guà yī
+科|kē|内科:nèi kē/外科:wài kē/骨科:gǔ kē
+急|jí|急诊:jí zhěn/着急:zháo jí/急救:jí jiù
+住|zhù|住院:zhù yuàn/住址:zhù zhǐ/记住:jì zhù
+护|hù|护士:hù shi/保护:bǎo hù/护膝:hù xī
+针|zhēn|打针:dǎ zhēn/针灸:zhēn jiǔ/毛衣针:máo yī zhēn
+液|yè|输液:shū yè/洗衣液:xǐ yī yè/口服液:kǒu fú yè
+查|chá|检查:jiǎn chá/查血:chá xuè/查物流:chá wù liú
+验|yàn|化验:huà yàn/验证码:yàn zhèng mǎ/验血:yàn xuè
+方|fāng|药方:yào fāng/方便:fāng biàn/方法:fāng fǎ
+忌|jì|忌口:jì kǒu/禁忌:jìn jì/忌辛辣:jì xīn là`],
+
+['主食和喝','🍚','吃喝穿住',`
+吃|chī|吃饭:chī fàn/吃药:chī yào/好吃:hǎo chī
+喝|hē|喝水:hē shuǐ/喝茶:hē chá/喝粥:hē zhōu
+饭|fàn|米饭:mǐ fàn/做饭:zuò fàn/饭后:fàn hòu
+米|mǐ|大米:dà mǐ/小米:xiǎo mǐ/玉米:yù mǐ
+面|miàn|面条:miàn tiáo/面粉:miàn fěn/里面:lǐ miàn
+水|shuǐ|开水:kāi shuǐ/水果:shuǐ guǒ/水费:shuǐ fèi
+茶|chá|喝茶:hē chá/茶叶:chá yè/绿茶:lǜ chá
+汤|tāng|喝汤:hē tāng/鸡汤:jī tāng/蛋汤:dàn tāng
+粥|zhōu|喝粥:hē zhōu/小米粥:xiǎo mǐ zhōu/白粥:bái zhōu
+饺|jiǎo|饺子:jiǎo zi/水饺:shuǐ jiǎo/包饺子:bāo jiǎo zi
+包|bāo|包子:bāo zi/包邮:bāo yóu/钱包:qián bāo
+馒|mán|馒头:mán tou/白馒头:bái mán tou/蒸馒头:zhēng mán tou
+饼|bǐng|大饼:dà bǐng/月饼:yuè bǐng/煎饼:jiān bǐng
+糖|táng|白糖:bái táng/血糖:xuè táng/红糖:hóng táng
+蒸|zhēng|蒸馒头:zhēng mán tou/蒸蛋:zhēng dàn/清蒸:qīng zhēng`],
+
+['菜肉调料','🥬','吃喝穿住',`
+菜|cài|青菜:qīng cài/买菜:mǎi cài/做菜:zuò cài
+肉|ròu|猪肉:zhū ròu/牛肉:niú ròu/瘦肉:shòu ròu
+鱼|yú|鱼肉:yú ròu/活鱼:huó yú/鲫鱼:jì yú
+鸡|jī|鸡蛋:jī dàn/鸡肉:jī ròu/土鸡:tǔ jī
+鸭|yā|鸭蛋:yā dàn/烤鸭:kǎo yā/鸭肉:yā ròu
+蛋|dàn|鸡蛋:jī dàn/鸭蛋:yā dàn/炒蛋:chǎo dàn
+虾|xiā|大虾:dà xiā/虾仁:xiā rén/海虾:hǎi xiā
+豆|dòu|豆腐:dòu fu/黄豆:huáng dòu/豆浆:dòu jiāng
+瓜|guā|黄瓜:huáng guā/西瓜:xī guā/冬瓜:dōng guā
+葱|cōng|大葱:dà cōng/小葱:xiǎo cōng/葱花:cōng huā
+姜|jiāng|生姜:shēng jiāng/老姜:lǎo jiāng/姜汤:jiāng tāng
+蒜|suàn|大蒜:dà suàn/蒜苗:suàn miáo/蒜泥:suàn ní
+油|yóu|花生油:huā shēng yóu/香油:xiāng yóu/酱油:jiàng yóu
+盐|yán|食盐:shí yán/少盐:shǎo yán/加盐:jiā yán
+酱|jiàng|酱油:jiàng yóu/豆瓣酱:dòu bàn jiàng/芝麻酱:zhī ma jiàng
+醋|cù|陈醋:chén cù/米醋:mǐ cù/加醋:jiā cù
+辣|là|辣椒:là jiāo/微辣:wēi là/不辣:bù là
+甜|tián|很甜:hěn tián/甜瓜:tián guā/香甜:xiāng tián
+咸|xián|咸菜:xián cài/太咸:tài xián/咸鸭蛋:xián yā dàn
+鲜|xiān|新鲜:xīn xiān/海鲜:hǎi xiān/鲜美:xiān měi`],
+
+['水果零食','🍎','吃喝穿住',`
+果|guǒ|水果:shuǐ guǒ/苹果:píng guǒ/干果:gān guǒ
+苹|píng|苹果:píng guǒ/红苹果:hóng píng guǒ/苹果汁:píng guǒ zhī
+梨|lí|鸭梨:yā lí/雪梨:xuě lí/梨水:lí shuǐ
+桃|táo|桃子:táo zi/核桃:hé tao/水蜜桃:shuǐ mì táo
+杏|xìng|杏子:xìng zi/杏仁:xìng rén/银杏:yín xìng
+蕉|jiāo|香蕉:xiāng jiāo/芭蕉:bā jiāo/大香蕉:dà xiāng jiāo
+橙|chéng|橙子:chéng zi/橙汁:chéng zhī/甜橙:tián chéng
+橘|jú|橘子:jú zi/砂糖橘:shā táng jú/橘皮:jú pí
+葡|pú|葡萄:pú tao/葡萄干:pú tao gān/青葡萄:qīng pú tao
+萄|táo|葡萄:pú tao/红葡萄:hóng pú tao/葡萄汁:pú tao zhī
+枣|zǎo|红枣:hóng zǎo/大枣:dà zǎo/枣泥:zǎo ní
+柿|shì|柿子:shì zi/西红柿:xī hóng shì/柿饼:shì bǐng
+柚|yòu|柚子:yòu zi/红柚:hóng yòu/西柚:xī yòu
+莓|méi|草莓:cǎo méi/蓝莓:lán méi/树莓:shù méi
+栗|lì|栗子:lì zi/板栗:bǎn lì/炒栗子:chǎo lì zi`],
+
+['衣服鞋帽','👕','吃喝穿住',`
+衣|yī|衣服:yī fu/上衣:shàng yī/洗衣机:xǐ yī jī
+服|fú|衣服:yī fu/客服:kè fú/舒服:shū fu
+裤|kù|裤子:kù zi/长裤:cháng kù/秋裤:qiū kù
+鞋|xié|鞋子:xié zi/拖鞋:tuō xié/布鞋:bù xié
+袜|wà|袜子:wà zi/棉袜:mián wà/丝袜:sī wà
+帽|mào|帽子:mào zi/棉帽:mián mào/草帽:cǎo mào
+裙|qún|裙子:qún zi/围裙:wéi qún/长裙:cháng qún
+袖|xiù|短袖:duǎn xiù/长袖:cháng xiù/袖口:xiù kǒu
+领|lǐng|衣领:yī lǐng/领券:lǐng quàn/领取:lǐng qǔ
+扣|kòu|扣子:kòu zi/纽扣:niǔ kòu/扣款:kòu kuǎn
+穿|chuān|穿衣:chuān yī/穿鞋:chuān xié/好穿:hǎo chuān
+脱|tuō|脱鞋:tuō xié/脱衣:tuō yī/脱发:tuō fà
+换|huàn|换货:huàn huò/换衣:huàn yī/换鞋:huàn xié
+戴|dài|戴帽:dài mào/戴眼镜:dài yǎn jìng/戴口罩:dài kǒu zhào
+尺|chǐ|尺码:chǐ mǎ/尺寸:chǐ cùn/皮尺:pí chǐ
+码|mǎ|尺码:chǐ mǎ/密码:mì mǎ/二维码:èr wéi mǎ
+寸|cùn|尺寸:chǐ cùn/一寸:yī cùn/寸头:cùn tóu
+款|kuǎn|付款:fù kuǎn/退款:tuì kuǎn/款式:kuǎn shì
+棉|mián|纯棉:chún mián/棉衣:mián yī/棉被:mián bèi
+绒|róng|羽绒服:yǔ róng fú/加绒:jiā róng/绒毯:róng tǎn`],
+
+['床上洗漱','🛏️','吃喝穿住',`
+床|chuáng|床单:chuáng dān/起床:qǐ chuáng/大床:dà chuáng
+单|dān|床单:chuáng dān/订单:dìng dān/账单:zhàng dān
+被|bèi|被子:bèi zi/被套:bèi tào/棉被:mián bèi
+褥|rù|褥子:rù zi/被褥:bèi rù/棉褥:mián rù
+枕|zhěn|枕头:zhěn tou/枕套:zhěn tào/抱枕:bào zhěn
+套|tào|被套:bèi tào/枕套:zhěn tào/手套:shǒu tào
+毯|tǎn|毯子:tǎn zi/毛毯:máo tǎn/电热毯:diàn rè tǎn
+席|xí|凉席:liáng xí/草席:cǎo xí/酒席:jiǔ xí
+巾|jīn|毛巾:máo jīn/纸巾:zhǐ jīn/围巾:wéi jīn
+皂|zào|肥皂:féi zào/香皂:xiāng zào/皂盒:zào hé
+刷|shuā|牙刷:yá shuā/刷牙:shuā yá/刷卡:shuā kǎ
+膏|gāo|牙膏:yá gāo/药膏:yào gāo/雪花膏:xuě huā gāo
+盆|pén|脸盆:liǎn pén/花盆:huā pén/洗脚盆:xǐ jiǎo pén
+桶|tǒng|水桶:shuǐ tǒng/马桶:mǎ tǒng/垃圾桶:lā jī tǒng
+镜|jìng|镜子:jìng zi/眼镜:yǎn jìng/老花镜:lǎo huā jìng
+梳|shū|梳子:shū zi/梳头:shū tóu/木梳:mù shū
+伞|sǎn|雨伞:yǔ sǎn/打伞:dǎ sǎn/阳伞:yáng sǎn
+纸|zhǐ|纸巾:zhǐ jīn/卫生纸:wèi shēng zhǐ/报纸:bào zhǐ
+湿|shī|湿巾:shī jīn/潮湿:cháo shī/打湿:dǎ shī
+干|gān|干净:gān jìng/晒干:shài gān/饼干:bǐng gān`],
+['家里厨具','🍳','吃喝穿住',`
+桌|zhuō|桌子:zhuō zi/饭桌:fàn zhuō/书桌:shū zhuō
+椅|yǐ|椅子:yǐ zi/木椅:mù yǐ/躺椅:tǎng yǐ
+凳|dèng|凳子:dèng zi/板凳:bǎn dèng/小凳:xiǎo dèng
+柜|guì|衣柜:yī guì/橱柜:chú guì/柜子:guì zi
+箱|xiāng|冰箱:bīng xiāng/箱子:xiāng zi/纸箱:zhǐ xiāng
+袋|dài|袋子:dài zi/塑料袋:sù liào dài/布袋:bù dài
+锅|guō|炒锅:chǎo guō/电饭锅:diàn fàn guō/火锅:huǒ guō
+碗|wǎn|饭碗:fàn wǎn/洗碗:xǐ wǎn/大碗:dà wǎn
+筷|kuài|筷子:kuài zi/木筷:mù kuài/竹筷:zhú kuài
+勺|sháo|勺子:sháo zi/汤勺:tāng sháo/一勺:yī sháo
+刀|dāo|菜刀:cài dāo/剪刀:jiǎn dāo/水果刀:shuǐ guǒ dāo
+灶|zào|灶台:zào tái/燃气灶:rán qì zào/炉灶:lú zào
+炉|lú|微波炉:wēi bō lú/电磁炉:diàn cí lú/暖炉:nuǎn lú
+壶|hú|水壶:shuǐ hú/茶壶:chá hú/油壶:yóu hú
+杯|bēi|杯子:bēi zi/水杯:shuǐ bēi/茶杯:chá bēi
+瓶|píng|瓶子:píng zi/水瓶:shuǐ píng/花瓶:huā píng
+盒|hé|药盒:yào hé/饭盒:fàn hé/纸盒:zhǐ hé
+盘|pán|盘子:pán zi/果盘:guǒ pán/大盘:dà pán
+扫|sǎo|扫地:sǎo dì/扫把:sǎo ba/扫一扫:sǎo yī sǎo
+拖|tuō|拖地:tuō dì/拖把:tuō bǎ/拖鞋:tuō xié`],
+
+['家电状态','💡','吃喝穿住',`
+灯|dēng|电灯:diàn dēng/开灯:kāi dēng/红灯:hóng dēng
+扇|shàn|电扇:diàn shàn/风扇:fēng shàn/扇子:shàn zi
+冰|bīng|冰箱:bīng xiāng/冰水:bīng shuǐ/冰块:bīng kuài
+冻|dòng|冷冻:lěng dòng/冻伤:dòng shāng/解冻:jiě dòng
+空|kōng|空调:kōng tiáo/空腹:kōng fù/空气:kōng qì
+调|tiáo|空调:kōng tiáo/调料:tiáo liào/调大:tiáo dà
+暖|nuǎn|暖气:nuǎn qì/暖和:nuǎn huo/保暖:bǎo nuǎn
+亮|liàng|很亮:hěn liàng/天亮:tiān liàng/月亮:yuè liang
+暗|àn|很暗:hěn àn/太暗:tài àn/暗红:àn hóng
+净|jìng|干净:gān jìng/洗净:xǐ jìng/净重:jìng zhòng
+破|pò|破了:pò le/打破:dǎ pò/破损:pò sǔn
+新|xīn|新衣:xīn yī/新鲜:xīn xiān/新年:xīn nián
+旧|jiù|旧衣:jiù yī/旧鞋:jiù xié/以旧换新:yǐ jiù huàn xīn
+软|ruǎn|很软:hěn ruǎn/松软:sōng ruǎn/软和:ruǎn huo
+硬|yìng|太硬:tài yìng/硬币:yìng bì/发硬:fā yìng`],
+
+['出门标识','🚻','出行时间',`
+上|shàng|上楼:shàng lóu/上衣:shàng yī/早上:zǎo shang
+下|xià|下楼:xià lóu/下单:xià dān/下雨:xià yǔ
+左|zuǒ|左边:zuǒ biān/左手:zuǒ shǒu/向左:xiàng zuǒ
+右|yòu|右边:yòu biān/右手:yòu shǒu/向右:xiàng yòu
+男|nán|男人:nán rén/男厕:nán cè/男孩:nán hái
+厕|cè|厕所:cè suǒ/男厕:nán cè/女厕:nǚ cè
+出|chū|出口:chū kǒu/出门:chū mén/出院:chū yuàn
+入|rù|入口:rù kǒu/进入:jìn rù/收入:shōu rù
+门|mén|大门:dà mén/出门:chū mén/门诊:mén zhěn
+开|kāi|开门:kāi mén/开水:kāi shuǐ/打开:dǎ kāi
+关|guān|关门:guān mén/关灯:guān dēng/关机:guān jī
+推|tuī|推门:tuī mén/推车:tuī chē/推荐:tuī jiàn
+拉|lā|拉门:lā mén/拉链:lā liàn/拉肚子:lā dù zi
+停|tíng|停车:tíng chē/停水:tíng shuǐ/停电:tíng diàn
+危|wēi|危险:wēi xiǎn/危急:wēi jí/高危:gāo wēi`],
+
+['日子时间','⏰','出行时间',`
+年|nián|过年:guò nián/今年:jīn nián/新年:xīn nián
+月|yuè|月亮:yuè liang/一月:yī yuè/个月:gè yuè
+日|rì|日子:rì zi/生日:shēng rì/日期:rì qī
+天|tiān|今天:jīn tiān/天气:tiān qì/每天:měi tiān
+早|zǎo|早上:zǎo shang/早饭:zǎo fàn/早点:zǎo diǎn
+午|wǔ|中午:zhōng wǔ/上午:shàng wǔ/下午:xià wǔ
+晚|wǎn|晚上:wǎn shang/晚饭:wǎn fàn/今晚:jīn wǎn
+今|jīn|今天:jīn tiān/今年:jīn nián/今晚:jīn wǎn
+明|míng|明天:míng tiān/明细:míng xì/明白:míng bai
+昨|zuó|昨天:zuó tiān/昨晚:zuó wǎn/昨日:zuó rì
+星|xīng|星期:xīng qī/星星:xīng xing/五星:wǔ xīng
+期|qī|星期:xīng qī/日期:rì qī/保质期:bǎo zhì qī
+时|shí|时间:shí jiān/小时:xiǎo shí/按时:àn shí
+点|diǎn|几点:jǐ diǎn/点赞:diǎn zàn/早点:zǎo diǎn
+分|fēn|分钟:fēn zhōng/十分:shí fēn/分享:fēn xiǎng`],
+
+['买菜超市','🛍️','购物网购',`
+买|mǎi|买菜:mǎi cài/购买:gòu mǎi/买单:mǎi dān
+卖|mài|卖菜:mài cài/卖家:mài jiā/外卖:wài mài
+钱|qián|花钱:huā qián/零钱:líng qián/价钱:jià qián
+多|duō|多少:duō shao/很多:hěn duō/多谢:duō xiè
+大|dà|大小:dà xiǎo/大米:dà mǐ/大号:dà hào
+小|xiǎo|小孩:xiǎo hái/小心:xiǎo xīn/小号:xiǎo hào
+斤|jīn|一斤:yī jīn/公斤:gōng jīn/半斤:bàn jīn
+块|kuài|五块:wǔ kuài/十块:shí kuài/一块:yī kuài
+价|jià|价钱:jià qián/特价:tè jià/评价:píng jià
+超|chāo|超市:chāo shì/超值:chāo zhí/超时:chāo shí
+市|shì|超市:chāo shì/市场:shì chǎng/菜市:cài shì
+店|diàn|商店:shāng diàn/药店:yào diàn/网店:wǎng diàn
+称|chēng|称重:chēng zhòng/称菜:chēng cài/名称:míng chēng
+折|zhé|打折:dǎ zhé/八折:bā zhé/骨折:gǔ zhé
+贵|guì|太贵:tài guì/很贵:hěn guì/贵重:guì zhòng`],
+
+['抖音买东西','🎵','购物网购',`
+抖|dǒu|抖音:dǒu yīn/发抖:fā dǒu/抖一抖:dǒu yī dǒu
+音|yīn|抖音:dǒu yīn/语音:yǔ yīn/声音:shēng yīn
+购|gòu|购物:gòu wù/购买:gòu mǎi/网购:wǎng gòu
+物|wù|购物:gòu wù/物流:wù liú/物业:wù yè
+播|bō|直播:zhí bō/主播:zhǔ bō/播放:bō fàng
+直|zhí|直播:zhí bō/直接:zhí jiē/一直:yī zhí
+拍|pāi|拍下:pāi xià/拍照:pāi zhào/拍片:pāi piàn
+选|xuǎn|选择:xuǎn zé/挑选:tiāo xuǎn/选码:xuǎn mǎ
+拼|pīn|拼单:pīn dān/拼团:pīn tuán/拼音:pīn yīn
+券|quàn|优惠券:yōu huì quàn/领券:lǐng quàn/满减券:mǎn jiǎn quàn
+满|mǎn|满减:mǎn jiǎn/满意:mǎn yì/装满:zhuāng mǎn
+减|jiǎn|满减:mǎn jiǎn/减价:jiǎn jià/减少:jiǎn shǎo
+邮|yóu|包邮:bāo yóu/邮费:yóu fèi/邮寄:yóu jì
+抢|qiǎng|抢购:qiǎng gòu/秒抢:miǎo qiǎng/抢红包:qiǎng hóng bāo
+订|dìng|订单:dìng dān/预订:yù dìng/订购:dìng gòu
+付|fù|付款:fù kuǎn/支付:zhī fù/支付宝:zhī fù bǎo
+宝|bǎo|支付宝:zhī fù bǎo/宝贝:bǎo bèi/宝宝:bǎo bao
+货|huò|发货:fā huò/收货:shōu huò/退货:tuì huò
+颜|yán|颜色:yán sè/红颜:hóng yán/容颜:róng yán
+色|sè|颜色:yán sè/红色:hóng sè/白色:bái sè`],
+
+['快递和退款','📦','购物网购',`
+快|kuài|快递:kuài dì/很快:hěn kuài/快乐:kuài lè
+递|dì|快递:kuài dì/传递:chuán dì/递给:dì gěi
+发|fā|发货:fā huò/发送:fā sòng/发烧:fā shāo
+寄|jì|寄出:jì chū/邮寄:yóu jì/寄件:jì jiàn
+收|shōu|收货:shōu huò/签收:qiān shōu/收钱:shōu qián
+签|qiān|签收:qiān shōu/签字:qiān zì/标签:biāo qiān
+退|tuì|退货:tuì huò/退款:tuì kuǎn/退烧:tuì shāo
+售|shòu|售后:shòu hòu/销售:xiāo shòu/售价:shòu jià
+后|hòu|售后:shòu hòu/饭后:fàn hòu/以后:yǐ hòu
+客|kè|客服:kè fú/客人:kè rén/客厅:kè tīng
+申|shēn|申请:shēn qǐng/申报:shēn bào/申诉:shēn sù
+请|qǐng|申请:shēn qǐng/请进:qǐng jìn/请问:qǐng wèn
+仅|jǐn|仅退款:jǐn tuì kuǎn/不仅:bù jǐn/仅有:jǐn yǒu
+原|yuán|原因:yuán yīn/原来:yuán lái/原价:yuán jià
+因|yīn|原因:yuán yīn/因为:yīn wèi/病因:bìng yīn
+流|liú|物流:wù liú/水流:shuǐ liú/交流:jiāo liú
+址|zhǐ|地址:dì zhǐ/住址:zhù zhǐ/网址:wǎng zhǐ
+联|lián|联系:lián xì/春联:chūn lián/联合:lián hé
+系|xì|联系:lián xì/关系:guān xi/系统:xì tǒng
+评|píng|评价:píng jià/好评:hǎo píng/评论:píng lùn`],
+
+['微信和手机','📱','手机缴费',`
+微|wēi|微信:wēi xìn/微博:wēi bó/微波炉:wēi bō lú
+信|xìn|微信:wēi xìn/短信:duǎn xìn/信息:xìn xī
+机|jī|手机:shǒu jī/关机:guān jī/洗衣机:xǐ yī jī
+话|huà|电话:diàn huà/说话:shuō huà/话费:huà fèi
+视|shì|视频:shì pín/电视:diàn shì/视力:shì lì
+频|pín|视频:shì pín/短视频:duǎn shì pín/频率:pín lǜ
+群|qún|群聊:qún liáo/微信群:wēi xìn qún/人群:rén qún
+聊|liáo|聊天:liáo tiān/群聊:qún liáo/私聊:sī liáo
+语|yǔ|语音:yǔ yīn/语言:yǔ yán/成语:chéng yǔ
+圈|quān|朋友圈:péng you quān/一圈:yī quān/发圈:fā quān
+转|zhuǎn|转账:zhuǎn zhàng/转发:zhuǎn fā/转弯:zhuǎn wān
+账|zhàng|转账:zhuǎn zhàng/账单:zhàng dān/账号:zhàng hào
+提|tí|提现:tí xiàn/提醒:tí xǐng/提前:tí qián
+现|xiàn|提现:tí xiàn/现金:xiàn jīn/现在:xiàn zài
+充|chōng|充值:chōng zhí/充电:chōng diàn/充话费:chōng huà fèi
+值|zhí|充值:chōng zhí/超值:chāo zhí/值得:zhí de
+维|wéi|二维码:èr wéi mǎ/维修:wéi xiū/维护:wéi hù
+删|shān|删除:shān chú/删掉:shān diào/删去:shān qù
+确|què|确定:què dìng/确认:què rèn/正确:zhèng què
+赞|zàn|点赞:diǎn zàn/称赞:chēng zàn/赞美:zàn měi`],
+
+['银行和水电','🏦','手机缴费',`
+银|yín|银行:yín háng/银子:yín zi/银耳:yín ěr
+行|háng|银行:yín háng/行业:háng yè/同行:tóng háng|行，银行的行，也念走路行走的行
+卡|kǎ|银行卡:yín háng kǎ/医保卡:yī bǎo kǎ/刷卡:shuā kǎ
+密|mì|密码:mì mǎ/保密:bǎo mì/秘密:mì mì
+余|yú|余额:yú é/剩余:shèng yú/多余:duō yú
+细|xì|明细:míng xì/仔细:zǐ xì/细心:xì xīn
+存|cún|存款:cún kuǎn/保存:bǎo cún/库存:kù cún
+取|qǔ|取款:qǔ kuǎn/取消:qǔ xiāo/取快递:qǔ kuài dì
+汇|huì|汇款:huì kuǎn/外汇:wài huì/汇总:huì zǒng
+户|hù|户口:hù kǒu/户名:hù míng/账户:zhàng hù
+证|zhèng|身份证:shēn fèn zhèng/验证码:yàn zhèng mǎ/证件:zhèng jiàn
+费|fèi|水费:shuǐ fèi/电费:diàn fèi/运费:yùn fèi
+缴|jiǎo|缴费:jiǎo fèi/缴纳:jiǎo nà/补缴:bǔ jiǎo
+欠|qiàn|欠费:qiàn fèi/欠款:qiàn kuǎn/亏欠:kuī qiàn
+电|diàn|电费:diàn fèi/电话:diàn huà/电池:diàn chí
+气|qì|燃气:rán qì/天气:tiān qì/暖气:nuǎn qì
+燃|rán|燃气:rán qì/燃气费:rán qì fèi/燃烧:rán shāo
+表|biǎo|水表:shuǐ biǎo/电表:diàn biǎo/手表:shǒu biǎo
+度|dù|度数:dù shù/温度:wēn dù/一度电:yī dù diàn
+吨|dūn|一吨水:yī dūn shuǐ/水吨数:shuǐ dūn shù/吨位:dūn wèi`],
+
+['社区和防骗','🛡️','手机缴费',`
+社|shè|社区:shè qū/社保:shè bǎo/社会:shè huì
+区|qū|社区:shè qū/小区:xiǎo qū/地区:dì qū
+居|jū|居委:jū wěi/居住:jū zhù/邻居:lín jū
+保|bǎo|医保:yī bǎo/社保:shè bǎo/保安:bǎo ān
+险|xiǎn|运费险:yùn fèi xiǎn/危险:wēi xiǎn/保险:bǎo xiǎn
+养|yǎng|养老:yǎng lǎo/养胃:yǎng wèi/营养:yíng yǎng
+贴|tiē|补贴:bǔ tiē/津贴:jīn tiē/粘贴:zhān tiē
+章|zhāng|盖章:gài zhāng/印章:yìn zhāng/公章:gōng zhāng
+印|yìn|打印:dǎ yìn/手印:shǒu yìn/印章:yìn zhāng
+骗|piàn|防骗:fáng piàn/骗子:piàn zi/受骗:shòu piàn
+慎|shèn|谨慎:jǐn shèn/慎重:shèn zhòng/小心谨慎:xiǎo xīn jǐn shèn
+陌|mò|陌生:mò shēng/陌生人:mò shēng rén/陌生号:mò shēng hào
+生|shēng|陌生:mò shēng/生病:shēng bìng/医生:yī shēng
+链|liàn|链接:liàn jiē/拉链:lā liàn/项链:xiàng liàn
+接|jiē|链接:liàn jiē/接电话:jiē diàn huà/直接:zhí jiē`],
+
+['坐车出行','🚌','出行时间',`
+车|chē|汽车:qì chē/购物车:gòu wù chē/车站:chē zhàn
+站|zhàn|车站:chē zhàn/站台:zhàn tái/站起来:zhàn qǐ lái
+交|jiāo|公交:gōng jiāo/交通:jiāo tōng/交费:jiāo fèi
+路|lù|马路:mǎ lù/走路:zǒu lù/一路:yī lù
+走|zǒu|走路:zǒu lù/走好:zǒu hǎo/慢走:màn zǒu
+来|lái|来了:lái le/回来:huí lái/起来:qǐ lái
+去|qù|去哪:qù nǎ/出去:chū qù/回去:huí qù
+到|dào|到了:dào le/迟到:chí dào/收到:shōu dào
+坐|zuò|坐车:zuò chē/坐下:zuò xià/请坐:qǐng zuò
+地|dì|地铁:dì tiě/地址:dì zhǐ/土地:tǔ dì
+铁|tiě|地铁:dì tiě/铁路:tiě lù/高铁:gāo tiě
+号|hào|挂号:guà hào/号码:hào mǎ/几号:jǐ hào
+楼|lóu|楼上:lóu shàng/下楼:xià lóu/大楼:dà lóu
+梯|tī|电梯:diàn tī/楼梯:lóu tī/扶梯:fú tī
+往|wǎng|往前:wǎng qián/来往:lái wǎng/开往:kāi wǎng`],
+
+['常用高频字','⭐','基础',`
+是|shì|是的:shì de/不是:bù shì/就是:jiù shì
+不|bù|不好:bù hǎo/不要:bù yào/不对:bù duì
+有|yǒu|有钱:yǒu qián/没有:méi yǒu/有用:yǒu yòng
+没|méi|没有:méi yǒu/没事:méi shì/没空:méi kòng
+好|hǎo|你好:nǐ hǎo/好评:hǎo píng/好吃:hǎo chī
+的|de|我的:wǒ de/你的:nǐ de/好的:hǎo de|的，我的，你的，好的
+了|le|好了:hǎo le/到了:dào le/买了:mǎi le|了，好了，到了，买了
+在|zài|在家:zài jiā/现在:xiàn zài/在这:zài zhè
+这|zhè|这个:zhè ge/这里:zhè lǐ/这样:zhè yàng
+那|nà|那个:nà ge/那里:nà lǐ/那样:nà yàng
+要|yào|想要:xiǎng yào/不要:bù yào/重要:zhòng yào
+会|huì|学会:xué huì/不会:bù huì/开会:kāi huì
+说|shuō|说话:shuō huà/说明:shuō míng/听说:tīng shuō
+想|xiǎng|想家:xiǎng jiā/想要:xiǎng yào/想念:xiǎng niàn
+和|hé|我和你:wǒ hé nǐ/暖和:nuǎn huo/和平:hé píng
+给|gěi|给你:gěi nǐ/发给:fā gěi/送给:sòng gěi
+让|ràng|让开:ràng kāi/让座:ràng zuò/礼让:lǐ ràng
+帮|bāng|帮忙:bāng máng/帮助:bāng zhù/帮手:bāng shǒu
+找|zhǎo|找零:zhǎo líng/找到:zhǎo dào/寻找:xún zhǎo
+用|yòng|使用:shǐ yòng/不用:bù yòng/好用:hǎo yòng
+看|kàn|看书:kàn shū/看病:kàn bìng/看见:kàn jiàn
+听|tīng|听见:tīng jiàn/听说:tīng shuō/好听:hǎo tīng
+写|xiě|写字:xiě zì/填写:tián xiě/手写:shǒu xiě
+读|dú|读书:dú shū/拼读:pīn dú/朗读:lǎng dú
+认|rèn|认识:rèn shi/确认:què rèn/认字:rèn zì`],
+
+['自然颜色动物','🌈','出行时间',`
+山|shān|山上:shān shàng/大山:dà shān/山药:shān yào
+火|huǒ|火车:huǒ chē/上火:shàng huǒ/火锅:huǒ guō
+木|mù|木头:mù tou/木床:mù chuáng/木梳:mù shū
+花|huā|花钱:huā qián/开花:kāi huā/花生:huā shēng
+草|cǎo|草莓:cǎo méi/小草:xiǎo cǎo/草席:cǎo xí
+风|fēng|大风:dà fēng/感冒风寒:gǎn mào fēng hán/风扇:fēng shàn
+雨|yǔ|下雨:xià yǔ/雨伞:yǔ sǎn/大雨:dà yǔ
+雪|xuě|下雪:xià xuě/雪梨:xuě lí/大雪:dà xuě
+云|yún|白云:bái yún/乌云:wū yún/多云:duō yún
+冷|lěng|很冷:hěn lěng/天冷:tiān lěng/冷冻:lěng dòng
+热|rè|很热:hěn rè/热水:rè shuǐ/电热毯:diàn rè tǎn
+红|hóng|红色:hóng sè/红包:hóng bāo/红灯:hóng dēng
+黄|huáng|黄色:huáng sè/黄瓜:huáng guā/黄豆:huáng dòu
+绿|lǜ|绿色:lǜ sè/绿茶:lǜ chá/绿豆:lǜ dòu
+白|bái|白色:bái sè/明白:míng bai/白糖:bái táng
+黑|hēi|黑色:hēi sè/天黑:tiān hēi/黑芝麻:hēi zhī ma
+狗|gǒu|小狗:xiǎo gǒu/土狗:tǔ gǒu/看门狗:kān mén gǒu
+猫|māo|小猫:xiǎo māo/花猫:huā māo/熊猫:xióng māo
+牛|niú|牛奶:niú nǎi/牛肉:niú ròu/黄牛:huáng niú
+羊|yáng|羊肉:yáng ròu/山羊:shān yáng/羊毛:yáng máo
+猪|zhū|猪肉:zhū ròu/小猪:xiǎo zhū/猪脚:zhū jiǎo
+洗|xǐ|洗手:xǐ shǒu/洗脸:xǐ liǎn/洗衣机:xǐ yī jī
+睡|shuì|睡觉:shuì jiào/早睡:zǎo shuì/午睡:wǔ shuì
+书|shū|看书:kàn shū/读书:dú shū/书签:shū qiān
+字|zì|写字:xiě zì/认字:rèn zì/签字:qiān zì`]
+];
+
+const PY_LESSONS = [
+  ['单韵母（一）',['a','o','e']],
+  ['单韵母（二）',['i','u','ü']],
+  ['四个声调（一）',['mā','má','mǎ','mà']],
+  ['四个声调（二）',['yī','yí','yǐ','yì']],
+  ['声母 b p m f',['b','p','m','f']],
+  ['声母 d t n l',['d','t','n','l']],
+  ['声母 g k h',['g','k','h']],
+  ['声母 j q x',['j','q','x']],
+  ['声母 zh ch sh r',['zh','ch','sh','r']],
+  ['声母 z c s y w',['z','c','s','y','w']],
+  ['韵母（一）',['ai','ei','ui','ao','ou','iu']],
+  ['韵母（二）',['ie','üe','er','an','en','in']],
+  ['韵母（三）',['un','ün','ang','eng','ing','ong']]
+];
+
+// 短句：[场景名, 内容(句子|拼音|本句重点练写字)] — 16个生活场景共80句
+const SENT_UNITS = [
+['抖音挑东西',`
+点进直播间看一看|diǎn jìn zhí bō jiān kàn yī kàn|直播
+先领优惠券再买|xiān lǐng yōu huì quàn zài mǎi|领券买
+选好颜色和尺码|xuǎn hǎo yán sè hé chǐ mǎ|选尺码
+加入购物车一起付|jiā rù gòu wù chē yī qǐ fù|购物付
+满三十元包邮|mǎn sān shí yuán bāo yóu|满包邮`],
+
+['抖音下单查快递',`
+点立即购买付款|diǎn lì jí gòu mǎi fù kuǎn|买付款
+填写家里收货地址|tián xiě jiā lǐ shōu huò dì zhǐ|收地址
+商家已经发货了|shāng jiā yǐ jīng fā huò le|发货
+点查看物流到哪了|diǎn chá kàn wù liú dào nǎ le|查物流
+收到货再确认收货|shōu dào huò zài què rèn shōu huò|确认收`],
+
+['抖音退货和退款',`
+衣服不合适想退货|yī fu bù hé shì xiǎng tuì huò|退货
+点订单里的申请售后|diǎn dìng dān lǐ de shēn qǐng shòu hòu|申请售
+选退货退款或仅退款|xuǎn tuì huò tuì kuǎn huò jǐn tuì kuǎn|仅退款
+有运费险不用出邮费|yǒu yùn fèi xiǎn bù yòng chū yóu fèi|费险邮
+不会弄就联系客服|bù huì nòng jiù lián xì kè fú|联客服`],
+
+['抖音直播和评价',`
+点小红心给主播点赞|diǎn xiǎo hóng xīn gěi zhǔ bō diǎn zàn|点赞
+看清商品详情和评价|kàn qīng shāng pǐn xiáng qíng hé píng jià|评价
+问问主播是不是纯棉|wèn wen zhǔ bō shì bù shì chún mián|纯棉
+尺码偏小要拍大一码|chǐ mǎ piān xiǎo yào pāi dà yī mǎ|拍大码
+收到货满意就给好评|shōu dào huò mǎn yì jiù gěi hǎo píng|满好评`],
+
+['微信聊天和语音',`
+按住说话发一条语音|àn zhù shuō huà fā yī tiáo yǔ yīn|语音
+点视频通话看看孩子|diǎn shì pín tōng huà kàn kan hái zi|视频话
+微信群里大家都在聊|wēi xìn qún lǐ dà jiā dōu zài liáo|微信群
+刷朋友圈给朋友点赞|shuā péng you quān gěi péng you diǎn zàn|朋友圈
+不用的消息可以删除|bù yòng de xiāo xi kě yǐ shān chú|删除`],
+
+['微信扫码和转账',`
+打开扫一扫扫二维码|dǎ kāi sǎo yī sǎo sǎo èr wéi mǎ|扫维码
+付款前看清收款金额|fù kuǎn qián kàn qīng shōu kuǎn jīn é|付款额
+收红包点一下就能领|shōu hóng bāo diǎn yī xià jiù néng lǐng|红包领
+给孩子转账核对名字|gěi hái zi zhuǎn zhàng hé duì míng zi|转账
+微信零钱能提现到卡|wēi xìn líng qián néng tí xiàn dào kǎ|零提现`],
+
+['银行卡和存取钱',`
+去银行要带好身份证|qù yín háng yào dài hǎo shēn fèn zhèng|银行证
+查查银行卡余额明细|chá cha yín háng kǎ yú é míng xì|卡余细
+存钱取钱都要输密码|cún qián qǔ qián dōu yào shū mì mǎ|存取密
+汇款前先核对户名号|huì kuǎn qián xiān hé duì hù míng hào|汇户号
+养老金每月打到卡里|yǎng lǎo jīn měi yuè dǎ dào kǎ lǐ|养老卡`],
+
+['防诈骗必读提醒',`
+银行卡密码不能说|yín háng kǎ mì mǎ bù néng shuō|密码说
+手机验证码千万别给|shǒu jī yàn zhèng mǎ qiān wàn bié gěi|验证给
+陌生链接绝对不要点|mò shēng liàn jiē jué duì bù yào diǎn|陌生链
+说中奖转账都是骗子|shuō zhòng jiǎng zhuǎn zhàng dōu shì piàn zi|骗子
+拿不准先给子女打电话|ná bù zhǔn xiān gěi zǐ nǚ dǎ diàn huà|电话`],
+
+['水电燃气物业费',`
+微信里能直接缴水电费|wēi xìn lǐ néng zhí jiē jiǎo shuǐ diàn fèi|缴水电
+这个月电费花了一百元|zhè ge yuè diàn fèi huā le yī bǎi yuán|电费百
+燃气表快没气要充值|rán qì biǎo kuài méi qì yào chōng zhí|燃气充
+欠费太多会停水停电|qiàn fèi tài duō huì tíng shuǐ tíng diàn|欠停水
+记得按时交小区物业费|jì de àn shí jiāo xiǎo qū wù yè fèi|区物业`],
+
+['衣服鞋子和尺码',`
+天冷多穿棉衣和秋裤|tiān lěng duō chuān mián yī hé qiū kù|棉衣裤
+这双新鞋子穿着真软|zhè shuāng xīn xié zi chuān zhe zhēn ruǎn|新鞋软
+买衣服要量好身高尺寸|mǎi yī fu yào liáng hǎo shēn gāo chǐ cùn|衣服寸
+羽绒服加绒袜子很保暖|yǔ róng fú jiā róng wà zi hěn bǎo nuǎn|绒袜暖
+出门戴帽子带好雨伞|chū mén dài mào zi dài hǎo yǔ sǎn|戴帽伞`],
+
+['床单枕头和洗漱',`
+床单被套要经常洗晒|chuáng dān bèi tào yào jīng cháng xǐ shài|床单被
+枕头高低软硬正合适|zhěn tou gāo dī ruǎn yìng zhèng hé shì|枕头软
+早晚用牙刷牙膏刷牙|zǎo wǎn yòng yá shuā yá gāo shuā yá|牙刷膏
+毛巾脸盆分开用更干净|máo jīn liǎn pén fēn kāi yòng gèng gān jìng|巾盆净
+纸巾肥皂洗衣液快没了|zhǐ jīn féi zào xǐ yī yè kuài méi le|纸皂液`],
+
+['买菜和超市算账',`
+今天买菜一共三十元|jīn tiān mǎi cài yī gòng sān shí yuán|买菜元
+大米五斤花了二十块|dà mǐ wǔ jīn huā le èr shí kuài|米斤块
+我要买鱼买肉买青菜|wǒ yào mǎi yú mǎi ròu mǎi qīng cài|鱼肉菜
+超市苹果香蕉今天打折|chāo shì píng guǒ xiāng jiāo jīn tiān dǎ zhé|超市折
+付完钱记得看清找零|fù wán qián jì de kàn qīng zhǎo líng|找零钱`],
+
+['做饭和冰箱家电',`
+早上喝小米粥吃鸡蛋|zǎo shang hē xiǎo mǐ zhōu chī jī dàn|粥鸡蛋
+中午煮面条炒点青菜|zhōng wǔ zhǔ miàn tiáo chǎo diǎn qīng cài|面青菜
+炒菜少放油盐和辣椒|chǎo cài shǎo fàng yóu yán hé là jiāo|油盐辣
+剩菜放进冰箱里保鲜|shèng cài fàng jìn bīng xiāng lǐ bǎo xiān|冰箱鲜
+做完饭关好燃气灶开关|zuò wán fàn guān hǎo rán qì zào kāi guān|灶开关`],
+
+['身体部位和内脏',`
+吃太饱胃会胀痛难受|chī tài bǎo wèi huì zhàng tòng nán shòu|胃胀痛
+少生气保护好自己心脏|shǎo shēng qì bǎo hù hǎo zì jǐ xīn zàng|心脏
+抽烟喝酒最伤肺和肝|chōu yān hē jiǔ zuì shāng fèi hé gān|伤肺肝
+腰酸腿疼多揉揉膝盖|yāo suān tuǐ téng duō róu rou xī gài|腰腿膝
+血压血糖高要少吃咸甜|xuè yā xuè táng gāo yào shǎo chī xián tián|血咸甜`],
+
+['医院看病和吃药',`
+带医保卡去医院挂号|dài yī bǎo kǎ qù yī yuàn guà hào|医保挂
+发烧咳嗽去门诊看医生|fā shāo ké sou qù mén zhěn kàn yī shēng|烧咳诊
+抽血化验早上要先空腹|chōu xuè huà yàn zǎo shang yào xiān kōng fù|验空
+药盒写着饭后温水服用|yào hé xiě zhe fàn hòu wēn shuǐ fú yòng|药饭后
+吃药忌辛辣按时量血压|chī yào jì xīn là àn shí liáng xuè yā|忌辛辣`],
+
+['出门坐车找地方',`
+出门前检查关门关灯|chū mén qián jiǎn chá guān mén guān dēng|关门灯
+去车站坐公交或者地铁|qù chē zhàn zuò gōng jiāo huò zhě dì tiě|站地铁
+男厕女厕看清门口标志|nán cè nǚ cè kàn qīng mén kǒu biāo zhì|男女厕
+过马路左右看小心汽车|guò mǎ lù zuǒ yòu kàn xiǎo xīn qì chē|左右车
+坐电梯按几楼数字按钮|zuò diàn tī àn jǐ lóu shù zì àn niǔ|电梯楼`]
+];
+
+/* ====================== 组装课程 ====================== */
+const ITEMS = {}, PYMAP = {}, LESSONS = [];
+const HZ_CATS = ['全部', '基础', '身体看病', '吃喝穿住', '购物网购', '手机缴费', '出行时间'];
+
+PY_ROWS.trim().split('\n').forEach(l => {
+  const [sym, sound, spy, hint, voice] = l.split('|');
+  const it = { key: 'py:' + sym, kind: 'py', sym, sound, spy, hint, voice };
+  PYMAP[sym] = it; ITEMS[it.key] = it;
+});
+PY_LESSONS.forEach(([name, keys]) =>
+  LESSONS.push({ id: 'py-' + name, tab: 'py', sec: '第一步 · 学拼音（认读+写拼音）', name, kind: 'py', items: keys.map(k => PYMAP[k]) })
+);
+SP_UNITS.forEach(([name, rows], idx) => {
+  const its = rows.trim().split('\n').map(l => {
+    const [ini, fin, sym, char, word, tg] = l.split('|');
+    const tones = (tg || '').split(',').filter(Boolean).map(s => { const [p, c] = s.split(':'); return { p, c }; });
+    const it = { key: 'sp:' + sym + char, kind: 'sp', ini, fin, sym, char, word, tones, voice: `${char}，${word}的${char}`, qvoice: `${char}，${word}的${char}` };
+    ITEMS[it.key] = it; return it;
+  });
+  LESSONS.push({ id: 'sp-' + idx, tab: 'sp', sec: '第二步 · 拼读与声调（辨调+拼写）', name, kind: 'sp', items: its });
+});
+HZ_UNITS.forEach(([uname, icon, cat, rows]) => {
+  const its = rows.trim().split('\n').map(l => {
+    const [char, py, wspec, v] = l.split('|');
+    const words = wspec.split('/').map(s => { const [w, p] = s.split(':'); return { w, p }; });
+    const fullVoice = v || `${char}，${words.map(x => `${x.w}的${char}`).join('，')}`;
+    const shortVoice = v ? v.split('，').slice(0, 3).join('，') : `${char}，${words.slice(0, 2).map(x => `${x.w}的${char}`).join('，')}`;
+    const it = { key: 'hz:' + char, kind: 'hz', char, py, unit: uname, cat, words, word: words[0].w, wpy: words[0].p, voice: fullVoice, qvoice: shortVoice };
+    ITEMS[it.key] = it; return it;
+  });
+  for (let i = 0, n = 1; i < its.length; i += 5, n++)
+    LESSONS.push({ id: 'hz-' + uname + n, tab: 'hz', cat, sec: `${icon} ${uname}`, name: `${uname}（${'一二三四五六'[n - 1]}）`, icon, kind: 'hz', items: its.slice(i, i + 5) });
+});
+SENT_UNITS.forEach(([uname, rows], i) => {
+  const its = rows.trim().split('\n').map(l => {
+    const [text, wpy, wchars] = l.split('|');
+    const it = { key: 'st:' + text, kind: 'st', text, wpy, wchars: [...(wchars || '')], unit: uname, voice: text };
+    ITEMS[it.key] = it; return it;
+  });
+  LESSONS.push({ id: 'st-' + i, tab: 'st', sec: '第四步 · 读短句与写句子', name: uname, kind: 'st', items: its });
+});
+
+/* ====================== 声调变体生成（用于看字选拼音/听音辨调） ====================== */
+const TMAP = {
+  a: ['ā', 'á', 'ǎ', 'à'], o: ['ō', 'ó', 'ǒ', 'ò'], e: ['ē', 'é', 'ě', 'è'],
+  i: ['ī', 'í', 'ǐ', 'ì'], u: ['ū', 'ú', 'ǔ', 'ù'], 'ü': ['ǖ', 'ǘ', 'ǚ', 'ǜ']
+};
+const TCHAR = {};
+Object.entries(TMAP).forEach(([base, arr]) => arr.forEach((ch, idx) => { TCHAR[ch] = { base, idx }; }));
+function toneVariants(py) {
+  let pos = -1, info = null;
+  for (let i = 0; i < py.length; i++) { if (TCHAR[py[i]]) { pos = i; info = TCHAR[py[i]]; break; } }
+  if (pos < 0) return [];
+  return TMAP[info.base].map(ch => py.slice(0, pos) + ch + py.slice(pos + 1)).filter(x => x !== py);
+}
+
+/* ====================== 存档 ====================== */
+const SKEY = 'mama-shizi-v1';
+let S = { done: {}, items: {}, days: [], set: { spd: 'mid', voice: 'qianranfa', size: 1, reps: 3 } };
+try {
+  const o = JSON.parse(localStorage.getItem(SKEY) || '{}');
+  S = { ...S, ...o, set: { ...S.set, ...(o.set || {}) } };
+  if (!S.set.voice) S.set.voice = o.set && o.set.engine === 'local' ? 'local' : 'qianranfa';
+  if (!S.set.reps) S.set.reps = 3;
+} catch (e) {}
+const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} };
+const dn = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const GAP = [0, 1, 2, 4, 7, 15, 30, 60];
+function learnItem(key, missed) {
+  const r = S.items[key];
+  if (!r) S.items[key] = { lv: 1, due: dn() + 1, w: missed ? 1 : 0 };
+  else if (missed) { r.lv = 1; r.due = dn() + 1; r.w = (r.w || 0) + 1; }
+}
+function grade(key, ok) {
+  const r = S.items[key] || (S.items[key] = { lv: 0, due: 0, w: 0 });
+  if (ok) r.lv = Math.min(r.lv + 1, 7); else { r.lv = 1; r.w = (r.w || 0) + 1; }
+  r.due = dn() + GAP[r.lv];
+}
+function markDay() { const d = dn(); if (!S.days.includes(d)) S.days.push(d); }
+function streak() { const set = new Set(S.days); let d = dn(), s = 0; if (!set.has(d)) d--; while (set.has(d)) { s++; d--; } return s; }
+const learned = kind => Object.keys(S.items).filter(k => ITEMS[k] && (!kind || ITEMS[k].kind === kind));
+const dueKeys = () => learned().filter(k => S.items[k].due <= dn());
+const nextLesson = () => LESSONS.findIndex(l => !S.done[l.id]);
+
+/* ====================== 声音（真人感神经语音 + 百度直连 + 预加载） ====================== */
+const SPD = {
+  slow: { d: 1.22, b: 3, r: .75 },
+  mid:  { d: 1.0,  b: 4, r: .92 },
+  fast: { d: 0.85, b: 5, r: 1.08 }
+};
+const audio = new Audio();
+const preAudio = new Audio(); preAudio.preload = 'auto';
+let tok = 0, zhVoice = null, badEng = {};
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  zhVoice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+}
+function urlFor(e, t) {
+  const sp = SPD[S.set.spd] || SPD.mid;
+  if (e === 'baidu') return `https://fanyi.baidu.com/gettts?lan=zh&spd=${sp.b}&source=web&text=${encodeURIComponent(t)}`;
+  if (e === 'youdao') return `https://dict.youdao.com/dictvoice?le=zh&audio=${encodeURIComponent(t)}`;
+  return `https://dds.dui.ai/runtime/v1/synthesize?voiceId=${e}&text=${encodeURIComponent(t)}&speed=${sp.d}&volume=85&audioType=mp3`;
+}
+function localSay(t) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'zh-CN'; if (zhVoice) u.voice = zhVoice;
+    u.rate = (SPD[S.set.spd] || SPD.mid).r;
+    u.onend = u.onerror = () => res();
+    speechSynthesis.speak(u);
+    setTimeout(res, 2200 + t.length * 600);
+  });
+}
+function voiceOrder() {
+  const v = S.set.voice || 'qianranfa';
+  if (v === 'local') return ['local'];
+  const base = [v, 'baidu', 'qianranfa', 'youdao', 'local'];
+  const uniq = [...new Set(base)];
+  const now = Date.now();
+  return uniq.sort((a, b) => ((badEng[a] > now ? 1 : 0) - (badEng[b] > now ? 1 : 0)));
+}
+function prefetch(text) {
+  if (!text || S.set.voice === 'local') return;
+  const e = voiceOrder()[0];
+  if (!e || e === 'local' || e === 'youdao') return;
+  try { preAudio.src = urlFor(e, text); preAudio.load(); } catch (err) {}
+}
+function playOne(t, my) {
+  return new Promise(res => {
+    const order = voiceOrder();
+    let i = 0;
+    const next = () => {
+      if (my !== tok) return res(false);
+      const e = order[i++];
+      if (!e) return res(false);
+      if (e === 'local') return localSay(t).then(() => res(true));
+      if (e === 'youdao' && (t.length > 2 || /[，。！？、\s]/.test(t))) return next();
+      let done = false;
+      const fin = ok => {
+        if (done) return; done = true; clearTimeout(tm);
+        if (my !== tok) return res(false);
+        audio.onended = audio.onerror = audio.onplaying = null;
+        if (ok) { delete badEng[e]; res(true); }
+        else { badEng[e] = Date.now() + 25000; next(); }
+      };
+      const tm = setTimeout(() => { if (my !== tok) return; try { audio.pause(); } catch (_) {} fin(false); }, 4200);
+      audio.onplaying = () => clearTimeout(tm);
+      audio.onended = () => fin(true);
+      audio.onerror = () => fin(false);
+      audio.src = urlFor(e, t);
+      const p = audio.play();
+      if (p) p.catch(err => { if (err && err.name === 'AbortError') return; fin(false); });
+    };
+    next();
+  });
+}
+function stopAudio() { try { audio.pause(); } catch (e) {} if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+async function say(...texts) {
+  const my = ++tok; stopAudio();
+  const list = texts.filter(Boolean);
+  for (let i = 0; i < list.length; i++) {
+    if (my !== tok) return;
+    await playOne(list[i], my);
+    if (i < list.length - 1) await new Promise(r => setTimeout(r, 140));
+  }
+}
+const PRAISE = ['对了，真棒！', '太棒了！', '答对了，好样的！', '真厉害！', '又答对了，真聪明！'];
+const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
+
+/* ====================== 小工具 ====================== */
+const app = document.getElementById('app');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2300); }
+function fly(n = 6, chars = ['⭐', '🌟', '✨', '👍', '🎉']) {
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div'); d.className = 'fly';
+    d.textContent = chars[i % chars.length];
+    d.style.left = (10 + Math.random() * 80) + 'vw'; d.style.top = (55 + Math.random() * 30) + 'vh';
+    d.style.animationDelay = (i * 0.08) + 's';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2000);
+  }
+}
+const vibrate = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const ruby = (c, p, cls = '') => `<ruby class="${cls}">${c}<rt>${p || ''}</rt></ruby>`;
+function rubyPair(w, p, me) {
+  const cs = [...w], ps = p.split(' ');
+  return cs.map((c, i) => ruby(c, ps[i], c === me ? 'me' : '')).join('');
+}
+const label = it => it.kind === 'hz' ? it.char : it.kind === 'st' ? it.text : it.kind === 'sp' ? it.char : it.sym;
+function applySize() { document.documentElement.style.setProperty('--k', S.set.size || 1); }
+
+/* 安卓返回键 */
+let pushed = false, cur = '', mapTab = '', mapCat = '全部';
+function enterSub() { if (!pushed) { history.pushState({ sub: 1 }, ''); pushed = true; } }
+window.addEventListener('popstate', () => { pushed = false; L = null; G = null; PAD = null; closeModal(); renderHome(); });
+function goHome() { stopAudio(); tok++; L = null; G = null; PAD = null; closeModal(); if (pushed) history.back(); else renderHome(); }
+function closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); }
+
+const bar = (title) => `<div class="bar"><button class="back" data-a="home"><span class="emo">🏠</span>首页</button><h2>${title}</h2></div>`;
+const progBar = () => {
+  const n = Math.min(L.steps.length - 1, 24);
+  const pos = L.steps.length > 1 ? Math.floor((L.i / (L.steps.length - 1)) * n) : 0;
+  return `<div class="bar"><button class="back" data-a="home"><span class="emo">🏠</span>首页</button><div class="prog">${
+    Array.from({ length: n }, (_, i) => `<i class="${i < pos ? 'on' : i === pos ? 'cur' : ''}"></i>`).join('')}</div></div>`;
+};
+
+/* ====================== 页面：启动 & 首页 ====================== */
+function renderSplash() {
+  cur = 'splash';
+  const hzTotal = Object.values(ITEMS).filter(x => x.kind === 'hz').length;
+  app.innerHTML = `<div class="splash">
+    <div class="emo">📚</div><h1>妈妈学识字</h1>
+    <p>会拼 · 会写 · 会认 · 会听<br>${hzTotal} 个日常高频字 + 80 句生活短句</p>
+    <button class="btn wide pulse" data-a="start" style="min-height:88px;font-size:29px"><span class="emo">👆</span>点这里开始</button>
+    <p style="font-size:16px">请打开手机声音 🔊</p></div>`;
+}
+function renderHome(greet) {
+  cur = 'home'; window.scrollTo(0, 0);
+  const h = new Date().getHours();
+  const [g, ge] = h < 11 ? ['早上好', '🌅'] : h < 13 ? ['中午好', '🌞'] : h < 18 ? ['下午好', '🌤️'] : ['晚上好', '🌙'];
+  const ni = nextLesson(), due = dueKeys().length, doneN = LESSONS.filter(l => S.done[l.id]).length;
+  app.innerHTML = `<div class="home">
+    <div class="hello"><span class="emo">${ge}</span><div><h1>${g}！</h1><p>边认边写，真正把字学会</p></div>
+      <button class="gear emo" data-long="settings">⚙️</button></div>
+    <div class="chips">
+      <div class="chip"><b>${learned('hz').length}</b><span>认识的字</span></div>
+      <div class="chip"><b>${learned('py').length}</b><span>学会拼音</span></div>
+      <div class="chip"><b>${streak()}</b><span>连续天数</span></div>
+    </div>
+    <button class="big c1" data-a="today"><span class="emo">📖</span><div><b>学新课</b><small>${ni < 0 ? '全部学完啦！' : `第 ${ni + 1} 课 · ${LESSONS[ni].name}`}</small></div></button>
+    <button class="big c2" data-a="review"><span class="emo">🔁</span><div><b>复习与默写</b><small>听音认字 · 辨声调 · 练写</small></div>${due ? `<span class="badge">${due}</span>` : ''}</button>
+    <button class="big c3" data-a="map"><span class="emo">🗺️</span><div><b>全部课程</b><small>共 ${LESSONS.length} 课，学了 ${doneN} 课</small></div></button>
+    <div class="big2">
+      <button class="big c5" data-a="game"><span class="emo">🎮</span><div><b>字音配对</b><small>汉字配拼音</small></div></button>
+      <button class="big c4" data-a="stats"><span class="emo">🏅</span><div><b>我的字库</b><small>点字就能听和写</small></div></button>
+    </div>
+  </div>`;
+  if (greet) say(`${g}！欢迎来学识字，点橙色的按钮，开始学新课吧。`);
+}
+
+/* ====================== 拼音/汉字 描红合格检测画板（MaskPad） ====================== */
+let PAD = null;
+function createMaskPad(cv, text, opts = {}) {
+  const isPy = !!opts.isPy;
+  const r = cv.getBoundingClientRect();
+  const w = Math.max(200, Math.round(r.width)), h = Math.max(150, Math.round(r.height));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr);
+
+  const fontSize = isPy
+    ? (text.length <= 1 ? 114 : text.length === 2 ? 104 : text.length === 3 ? 88 : text.length === 4 ? 72 : 58)
+    : Math.round(w * 0.78);
+  const fontFamily = isPy ? 'sans-serif' : '"LXGW WenKai Screen","KaiTi","STKaiti",serif';
+  const fontSpec = `${isPy ? '700' : '400'} ${fontSize}px ${fontFamily}`;
+  const baselineY = isPy ? Math.round(h * 0.67) : Math.round(h * 0.54);
+
+  // 离屏生成标准字形掩码点阵
+  const off = document.createElement('canvas'); off.width = w; off.height = h;
+  const og = off.getContext('2d');
+  og.font = fontSpec; og.textAlign = 'center';
+  og.textBaseline = isPy ? 'alphabetic' : 'middle';
+  og.fillStyle = '#000'; og.fillText(text, w / 2, baselineY);
+  const data = og.getImageData(0, 0, w, h).data;
+  const maskPts = [];
+  const stepPx = isPy ? 4 : 5;
+  for (let y = 0; y < h; y += stepPx) {
+    for (let x = 0; x < w; x += stepPx) {
+      if (data[(y * w + x) * 4 + 3] > 90) maskPts.push([x, y]);
+    }
+  }
+
+  let strokes = [], curStroke = null, blind = !!opts.blind, peekTimer = null, missPts = [];
+  const strokeW = isPy ? 13 : 16;
+
+  function draw() {
+    g.clearRect(0, 0, w, h);
+    if (!blind) {
+      g.save();
+      g.font = fontSpec; g.textAlign = 'center';
+      g.textBaseline = isPy ? 'alphabetic' : 'middle';
+      g.fillStyle = opts.faint ? 'rgba(180,180,180,.36)' : 'rgba(175,175,175,.55)';
+      g.fillText(text, w / 2, baselineY);
+      g.restore();
+    }
+    if (missPts.length) {
+      g.save();
+      g.fillStyle = 'rgba(229,83,61,.55)';
+      for (let i = 0; i < missPts.length; i += 2) {
+        g.beginPath(); g.arc(missPts[i][0], missPts[i][1], 4.5, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+    }
+    g.save();
+    g.lineWidth = strokeW; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#FF6A00';
+    for (const s of strokes) {
+      if (!s.length) continue;
+      g.beginPath();
+      if (s.length === 1) { g.arc(s[0][0], s[0][1], strokeW / 2, 0, Math.PI * 2); g.fillStyle = '#FF6A00'; g.fill(); continue; }
+      g.moveTo(s[0][0], s[0][1]);
+      for (let i = 1; i < s.length; i++) g.lineTo(s[i][0], s[i][1]);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  function denseDrawn() {
+    const pts = [];
+    for (const s of strokes) {
+      for (let i = 0; i < s.length; i++) {
+        pts.push(s[i]);
+        if (i > 0) {
+          const dx = s[i][0] - s[i - 1][0], dy = s[i][1] - s[i - 1][1];
+          const dist = Math.hypot(dx, dy);
+          if (dist > 6) {
+            const n = Math.ceil(dist / 5);
+            for (let k = 1; k < n; k++) pts.push([s[i - 1][0] + dx * k / n, s[i - 1][1] + dy * k / n]);
+          }
+        }
+      }
+    }
+    return pts;
+  }
+
+  function evaluate() {
+    const pts = denseDrawn();
+    if (pts.length < 6) return { ok: false, reason: 'empty', cov: 0, prec: 0 };
+    if (!maskPts.length) return { ok: true, cov: 1, prec: 1 };
+    const covR = isPy ? 21 : 23, covR2 = covR * covR;
+    const precR = isPy ? 28 : 30, precR2 = precR * precR;
+    let covered = 0; const missed = [];
+    for (let i = 0; i < maskPts.length; i++) {
+      const mx = maskPts[i][0], my = maskPts[i][1];
+      let hit = false;
+      for (let j = 0; j < pts.length; j++) {
+        const dx = mx - pts[j][0], dy = my - pts[j][1];
+        if (dx * dx + dy * dy <= covR2) { hit = true; break; }
+      }
+      if (hit) covered++; else missed.push(maskPts[i]);
+    }
+    let onTrack = 0;
+    for (let j = 0; j < pts.length; j++) {
+      const px = pts[j][0], py = pts[j][1];
+      for (let i = 0; i < maskPts.length; i++) {
+        const dx = px - maskPts[i][0], dy = py - maskPts[i][1];
+        if (dx * dx + dy * dy <= precR2) { onTrack++; break; }
+      }
+    }
+    const cov = covered / maskPts.length;
+    const prec = onTrack / pts.length;
+    const minCov = isPy ? 0.68 : 0.64;
+    const minPrec = isPy ? 0.45 : 0.42;
+    if (cov >= minCov && prec >= minPrec) { missPts = []; draw(); return { ok: true, cov, prec }; }
+    if (prec < minPrec) { missPts = []; draw(); return { ok: false, reason: 'off', cov, prec }; }
+    missPts = missed; draw();
+    return { ok: false, reason: 'incomplete', cov, prec };
+  }
+
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onpointerdown = e => {
+    missPts = [];
+    curStroke = [pos(e)]; strokes.push(curStroke);
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    draw();
+  };
+  cv.onpointermove = e => {
+    if (!curStroke) return;
+    const p = pos(e), last = curStroke[curStroke.length - 1];
+    if (Math.hypot(p[0] - last[0], p[1] - last[1]) >= 2) { curStroke.push(p); draw(); }
+  };
+  cv.onpointerup = cv.onpointercancel = () => { curStroke = null; };
+
+  draw();
+  return {
+    clear: () => { strokes = []; missPts = []; draw(); },
+    peek: () => {
+      blind = false; draw();
+      clearTimeout(peekTimer);
+      peekTimer = setTimeout(() => { if (opts.blind) { blind = true; draw(); } }, 2200);
+    },
+    evaluate
+  };
+}
+
+/* ====================== 上课流程组装 ====================== */
+let L = null, W = null;
+function makeOpts(it, cands) {
+  const same = it.kind === 'py' ? x => x.sound === it.sound
+    : it.kind === 'sp' ? x => x.char === it.char || x.sym === it.sym
+    : it.kind === 'st' ? x => x.text === it.text
+    : x => x.py === it.py;
+  const seen = new Set([label(it)]);
+  const out = [it];
+  for (const x of cands) {
+    if (out.length >= 3) break;
+    const d = label(x);
+    if (x.key === it.key || same(x) || seen.has(d)) continue;
+    seen.add(d); out.push(x);
+  }
+  return shuffle(out);
+}
+function makePyOpts(targetPy, pool) {
+  const variants = shuffle(toneVariants(targetPy));
+  const out = [targetPy];
+  for (const v of variants) { if (out.length >= 3) break; if (!out.includes(v)) out.push(v); }
+  for (const x of shuffle(pool)) {
+    if (out.length >= 3) break;
+    const p = x.py || x.sym;
+    if (p && !out.includes(p)) out.push(p);
+  }
+  return shuffle(out);
+}
+function poolFor(kind, upto) {
+  const a = [];
+  LESSONS.forEach((l, i) => { if (l.kind === kind && (i <= upto || S.done[l.id])) a.push(...l.items); });
+  return a;
+}
+function noRepeat(q) {
+  for (let t = 0; t < 30; t++) { q = shuffle(q); if (q.every((s, i) => !i || s.it !== q[i - 1].it)) break; }
+  return q;
+}
+
+function startLesson(idx) {
+  enterSub();
+  const les = LESSONS[idx], its = les.items, pool = poolFor(les.kind, idx);
+  const cands = () => [...shuffle(its), ...shuffle(pool)];
+  const hzReps = S.set.reps || 3;
+  const pyReps = Math.max(2, Math.min(hzReps, 3));
+  const steps = [];
+
+  if (les.kind === 'py') {
+    // 拼音课：每个拼音 先认读 -> 马上写2遍（第1遍描红，第2遍独立写）
+    its.forEach(it => {
+      steps.push({ t: 'learn', it });
+      steps.push({ t: 'writepy', it, sym: it.sym, need: pyReps, done: 0, title: `写拼音 ${it.sym}` });
+    });
+    // 测验：听音选拼音 + 听音默写拼音测试
+    let q = its.map(it => ({ t: 'listen', it, opts: makeOpts(it, cands()) }));
+    q = noRepeat(q);
+    steps.push(...q);
+    shuffle(its).slice(0, Math.min(3, its.length)).forEach(it => {
+      steps.push({ t: 'writepy', it, sym: it.sym, need: 1, done: 0, blindTest: true, title: '听音写拼音测试' });
+    });
+  } else if (les.kind === 'sp') {
+    // 拼读课：拼读与声调对比 -> 写拼音1遍 -> 写汉字2遍
+    its.forEach(it => {
+      steps.push({ t: 'learn', it });
+      steps.push({ t: 'writepy', it, sym: it.sym, need: 1, done: 0, title: `写拼音 ${it.sym}（${it.char}）` });
+      steps.push({ t: 'writehz', it, char: it.char, py: it.sym, need: Math.min(2, hzReps), done: 0 });
+    });
+    // 测验：听音辨声调选拼音 + 听音选字
+    let q = [];
+    its.forEach(it => {
+      q.push({ t: 'toneq', it, pyOpts: makePyOpts(it.sym, its) });
+      q.push({ t: 'listen', it, opts: makeOpts(it, cands()) });
+    });
+    steps.push(...noRepeat(q));
+  } else if (les.kind === 'hz') {
+    // 认字课：每个字 认读(3词组) -> 立刻连写 N 遍合格（默认3遍）
+    its.forEach(it => {
+      steps.push({ t: 'learn', it });
+      steps.push({ t: 'writehz', it, char: it.char, py: it.py, need: hzReps, done: 0 });
+    });
+    // 测验：听音找字 + 看字选正确拼音声调（彻底去掉看图！）
+    let q = [];
+    its.forEach(it => {
+      q.push({ t: 'listen', it, opts: makeOpts(it, cands()) });
+      q.push({ t: 'char2py', it, pyOpts: makePyOpts(it.py, pool) });
+    });
+    steps.push(...noRepeat(q));
+  } else if (les.kind === 'st') {
+    // 短句课：逐句学读 -> 听句找句 -> 练写每句核心高频字
+    its.forEach(it => steps.push({ t: 'learn', it }));
+    let q = its.map(it => ({ t: 'listen', it, opts: makeOpts(it, cands()) }));
+    steps.push(...noRepeat(q));
+    its.forEach(it => {
+      if (it.wchars && it.wchars.length) steps.push({ t: 'writesnt', it, ci: 0 });
+    });
+  }
+
+  steps.push({ t: 'done' });
+  L = { les, idx, steps, i: 0, right: 0, total: 0, miss: {} };
+  renderStep();
+}
+
+function startSingleWrite(key) {
+  const it = ITEMS[key]; if (!it) return;
+  closeModal(); enterSub();
+  L = { single: true, steps: [{ t: 'writehz', it, char: it.char, py: it.py, need: S.set.reps || 3, done: 0 }, { t: 'backstats' }], i: 0, right: 0, total: 0, miss: {} };
+  renderStep();
+}
+
+function startReview() {
+  let keys = dueKeys();
+  if (!keys.length) {
+    const all = learned();
+    if (!all.length) { say('还没有学过的字，先去学新课吧'); toast('先去学新课吧 📖'); return; }
+    keys = shuffle(all).sort((a, b) => (S.items[a].lv - S.items[b].lv) || ((S.items[b].w || 0) - (S.items[a].w || 0)));
+  }
+  keys = shuffle(keys.slice(0, 10));
+  enterSub();
+  const its = keys.map(k => ITEMS[k]);
+  const steps = [];
+  its.forEach(it => {
+    const pool = learned(it.kind).map(k => ITEMS[k]);
+    const extra = pool.length < 3 ? poolFor(it.kind, 2) : [];
+    if (it.kind === 'hz' && Math.random() < .45) {
+      steps.push({ t: 'char2py', it, pyOpts: makePyOpts(it.py, [...pool, ...extra]) });
+    } else if (it.kind === 'sp' && Math.random() < .5) {
+      steps.push({ t: 'toneq', it, pyOpts: makePyOpts(it.sym, [...pool, ...extra]) });
+    } else {
+      steps.push({ t: 'listen', it, opts: makeOpts(it, shuffle([...pool, ...extra])) });
+    }
+  });
+  // 抽最多 2 个字/拼音加练默写巩固
+  its.filter(it => it.kind === 'hz' || it.kind === 'py').slice(0, 2).forEach(it => {
+    if (it.kind === 'hz') steps.push({ t: 'writehz', it, char: it.char, py: it.py, need: 1, done: 0, blindTest: true });
+    else steps.push({ t: 'writepy', it, sym: it.sym, need: 1, done: 0, blindTest: true, title: '听音写拼音复习' });
+  });
+  steps.push({ t: 'done' });
+  L = { review: true, steps, i: 0, right: 0, total: 0, miss: {} };
+  renderStep();
+}
+
+const step = () => L && L.steps[L.i];
+function promptOf(st) {
+  const it = st.it;
+  if (st.t === 'char2py') return ['这个字怎么读？选出正确的拼音'];
+  if (st.t === 'toneq') return [`听一听声调，选出正确的拼音：${it.qvoice || it.char}`];
+  if (it.kind === 'py') return [`找一找，${it.sound}`];
+  if (it.kind === 'sp') return [`找一找，${it.qvoice || it.char}`];
+  if (it.kind === 'st') return [`听一听，点对的句子：${it.text}`];
+  return [`找一找，${it.qvoice || it.voice}`];
+}
+const FIN_SOUND = { ia: '呀', ua: '蛙', uo: '窝', ian: '烟', uan: '弯', uai: '歪', uang: '汪', iao: '腰' };
+const pySound = s => (PYMAP[s] ? PYMAP[s].sound : FIN_SOUND[s] || s);
+function voiceOf(it) {
+  if (it.kind === 'sp') return [pySound(it.ini), pySound(it.fin), it.voice];
+  return [it.voice];
+}
+function preloadNextStep() {
+  if (!L) return;
+  const nx = L.steps[L.i + 1];
+  if (!nx || !nx.it) return;
+  if (nx.t === 'learn') prefetch(voiceOf(nx.it)[0]);
+  else if (nx.t === 'listen' || nx.t === 'char2py' || nx.t === 'toneq') prefetch(promptOf(nx)[0]);
+  else if (nx.t === 'writehz') prefetch(`先看笔顺，再写${nx.need}遍，${nx.it.qvoice || nx.it.voice}`);
+  else if (nx.t === 'writepy') prefetch(nx.blindTest ? `听音写拼音：${nx.it.sound}` : `在四线三格里写拼音：${nx.it.sound}`);
+}
+
+function renderStep() {
+  const st = step(); if (!st) return;
+  if (st.t === 'backstats') { L = null; return renderStats(); }
+  cur = 'lesson'; W = null; PAD = null; window.scrollTo(0, 0);
+  if (st.t === 'learn') renderLearn(st);
+  else if (st.t === 'listen' || st.t === 'char2py' || st.t === 'toneq') renderQuiz(st);
+  else if (st.t === 'writepy') renderWritePy(st);
+  else if (st.t === 'writehz') renderWriteHz(st);
+  else if (st.t === 'writesnt') renderWriteSnt(st);
+  else renderDone();
+  setTimeout(preloadNextStep, 400);
+}
+
+/* ---------- 认读卡片（无图干扰，聚焦字音词与声调） ---------- */
+function renderLearn(st) {
+  const it = st.it, its = L.les.items, k = its.indexOf(it);
+  let card;
+  if (it.kind === 'hz') {
+    const pills = it.words.map(x => `<button class="wpill" data-a="sayt" data-v="${x.w}">${rubyPair(x.w, x.p, it.char)}</button>`).join('');
+    card = `<div class="card"><span class="tag">新字 ${k + 1}/${its.length}</span><span class="utag">${it.unit}</span>
+      <div class="hztop" data-a="replay">
+        <div class="py">${it.py}</div>
+        <div class="tzg"><span class="hz">${it.char}</span></div>
+      </div>
+      <div class="wpills">${pills}</div>
+      <div class="wtip">👆 点上面每个词都能单独听，点下面开始练写</div></div>`;
+  } else if (it.kind === 'py') {
+    const extra = it.hint.includes(it.sound) ? '' : `<div class="hint">读音像：<span class="kai" style="font-size:1.5em">${ruby(it.sound, it.spy)}</span></div>`;
+    card = `<div class="card" data-a="replay"><span class="tag">拼音 ${k + 1}/${its.length}</span>
+      <div class="sxg"><span>${it.sym}</span></div>
+      <div class="hint">${it.hint}</div>${extra}</div>`;
+  } else if (it.kind === 'st') {
+    const cs = [...it.text], ps = it.wpy.split(' ');
+    card = `<div class="card"><span class="tag">读短句 ${k + 1}/${its.length}</span><span class="utag">${it.unit}</span>
+      <div class="sent">${cs.map((c, j) => `<button data-a="sayt" data-v="${c}">${ruby(c, ps[j])}</button>`).join('')}</div>
+      <div class="wtip">👆 点每个字单独听，学会怎么读整句话</div></div>`;
+  } else {
+    const tchips = (it.tones || []).map(t =>
+      `<button class="tchip ${t.p === it.sym ? 'cur' : ''}" data-a="sayt" data-v="${t.c}"><i>${t.p}</i><b>${t.c}</b></button>`
+    ).join('');
+    card = `<div class="card"><span class="tag">拼读 ${k + 1}/${its.length}</span><span class="utag">辨声调</span>
+      <div class="spell"><button class="p" data-a="sayp" data-v="${it.ini}">${it.ini}</button><span class="op">+</span>
+      <button class="p f" data-a="sayp" data-v="${it.fin}">${it.fin}</button><span class="op">→</span>
+      <button class="p r" data-a="replay">${it.sym}</button></div>
+      <div class="word" data-a="replay">${ruby(it.char, it.sym, 'me')}</div>
+      <div class="hint">${it.word}</div>
+      ${tchips ? `<div class="wtip">👇 点下面听听不同声调的区别</div><div class="tbar">${tchips}</div>` : ''}</div>`;
+  }
+  const nextTxt = L.steps[L.i + 1] && (L.steps[L.i + 1].t === 'writehz' || L.steps[L.i + 1].t === 'writepy') ? '✍️ 去练写 ▶' : '下一个 ▶';
+  app.innerHTML = `${progBar()}<div class="stage">${card}
+    <button class="btn blue say" data-a="replay"><span class="emo">🔊</span>${it.kind === 'sp' ? '拼一拼' : it.kind === 'st' ? '读整句' : '再听一遍'}</button></div>
+    <div class="foot">${L.i > 0 && L.steps[L.i - 1].t === 'learn' ? '<button class="btn ghost sm" data-a="prev">◀</button>' : ''}
+    <button class="btn" data-a="next">${nextTxt}</button></div>`;
+  const pre = L.i === 0 ? [L.les.kind === 'hz' ? '我们来认新字' : L.les.kind === 'sp' ? '我们来学拼读和声调' : L.les.kind === 'st' ? '我们来读短句' : '我们来学拼音'] : [];
+  say(...pre, ...voiceOf(it));
+}
+
+/* ---------- 选择测验（听音找字 / 看字选拼音 / 听音辨声调） ---------- */
+function renderQuiz(st) {
+  const it = st.it;
+  if (st.t === 'char2py' || st.t === 'toneq') {
+    const isChar = st.t === 'char2py';
+    app.innerHTML = `${progBar()}<div class="stage">
+      ${isChar
+        ? `<div class="ask">👀 这个字怎么读？选出正确拼音</div><div class="show" data-a="replay">${it.char}</div>`
+        : `<div class="ask">👂 听声调，选出正确的拼音</div><button class="ear emo" data-a="replay">🔊</button>`}
+      <div class="opts" style="--n:${st.pyOpts.length}">${st.pyOpts.map((p, i) =>
+        `<button class="opt pys" data-a="pickpy" data-v="${i}">${p}</button>`).join('')}</div>
+      ${isChar ? '<button class="btn ghost say" data-a="replay"><span class="emo">🔊</span>再听提示</button>' : ''}
+    </div>`;
+    say(...promptOf(st));
+    return;
+  }
+  const isSt = it.kind === 'st';
+  const cls = isSt ? 'stxt' : it.kind === 'py' ? 'pys' : 'hz';
+  app.innerHTML = `${progBar()}<div class="stage">
+    <div class="ask">👂 听一听，点出来</div>
+    <button class="ear emo" data-a="replay">🔊</button>
+    <div class="opts ${isSt ? 'col1' : ''}" style="--n:${st.opts.length}">${st.opts.map((o, i) =>
+      `<button class="opt ${cls}" data-a="pick" data-v="${i}">${label(o)}</button>`).join('')}</div>
+  </div>`;
+  say(...promptOf(st));
+}
+function pick(i, el) {
+  const st = step(); if (!st || st.solved) return;
+  const o = st.opts[+i];
+  if (o.key === st.it.key) {
+    st.solved = true; el.classList.add('ok'); L.total++;
+    if (!st.missed) L.right++;
+    fly(4); vibrate(30);
+    const tail = st.it.kind === 'hz' || st.it.kind === 'sp' ? [st.it.qvoice || st.it.voice] : [];
+    say(praise(), ...tail);
+    const at = L.i, ref = L;
+    setTimeout(() => { if (L === ref && L.i === at) next(); }, st.it.kind === 'hz' ? 2600 : 1500);
+  } else {
+    if (el.classList.contains('no')) return;
+    el.classList.add('no'); st.missed = true; L.miss[st.it.key] = true; vibrate(120);
+    say('不对哦，再听一遍', ...promptOf(st));
+  }
+}
+function pickPy(i, el) {
+  const st = step(); if (!st || st.solved) return;
+  const chosen = st.pyOpts[+i];
+  const ans = st.it.py || st.it.sym;
+  if (chosen === ans) {
+    st.solved = true; el.classList.add('ok'); L.total++;
+    if (!st.missed) L.right++;
+    fly(4); vibrate(30);
+    say(praise(), st.it.qvoice || st.it.voice);
+    const at = L.i, ref = L;
+    setTimeout(() => { if (L === ref && L.i === at) next(); }, 2300);
+  } else {
+    if (el.classList.contains('no')) return;
+    el.classList.add('no'); st.missed = true; L.miss[st.it.key] = true; vibrate(120);
+    say('声调或读音不对，再想想', ...promptOf(st));
+  }
+}
+function next() {
+  const st = step();
+  if (st && (st.t === 'writepy' || st.t === 'writehz' || st.t === 'writesnt') && !st.passed) {
+    toast('先把这一项写合格哦 ✍️');
+    say('还没写合格呢，再认真写完就过关了');
+    return;
+  }
+  if (L && L.i < L.steps.length - 1) { L.i++; renderStep(); }
+}
+function prev() { if (L && L.i > 0 && L.steps[L.i - 1].t === 'learn') { L.i--; renderStep(); } }
+
+/* ---------- 写拼音（四线三格描红 + 独立默写 + 合格判定） ---------- */
+function repsHtml(done, need, blindLast) {
+  return `<div class="reps">${Array.from({ length: need }, (_, i) => {
+    const cls = i < done ? 'ok' : i === done ? 'now' : '';
+    const txt = i < done ? `✅ 第${i + 1}遍` : (blindLast && i === need - 1 ? `第${i + 1}遍·默写` : `第${i + 1}遍`);
+    return `<span class="rep ${cls}">${txt}</span>`;
+  }).join('')}</div>`;
+}
+function renderWritePy(st) {
+  const blind = st.blindTest || (st.need >= 2 && st.done === st.need - 1);
+  const finished = st.done >= st.need;
+  if (finished) st.passed = true;
+  const header = st.blindTest
+    ? `👂 听音写拼音`
+    : `✍️ ${st.title || ('写拼音 ' + st.sym)}`;
+  app.innerHTML = `${progBar()}<div class="stage">
+    <div class="ask">${header}</div>
+    ${repsHtml(st.done, st.need, st.blindTest || st.need >= 2)}
+    <div class="write pypad" id="wbox"><canvas id="pycv"></canvas></div>
+    <div class="wstatus ${finished ? 'ok' : ''}" id="wst">${finished ? '🏆 全部写合格啦！点下方继续' : (blind ? '听声音自己写出来，忘了可点“偷看”' : '跟着虚线在四线三格里写，写完点“检查”')}</div>
+    <div class="row">
+      <button class="btn ghost" data-a="pyclear">🧽 擦掉</button>
+      ${blind ? '<button class="btn ghost" data-a="pypeek">👀 偷看</button>' : '<button class="btn ghost" data-a="replay">🔊 听读音</button>'}
+      <button class="btn green" data-a="pycheck">✅ 检查</button>
+    </div>
+    ${blind ? '<button class="btn blue say" data-a="replay"><span class="emo">🔊</span>再听一遍读音</button>' : ''}
+  </div>
+  <div class="foot"><button class="btn ${finished ? 'pulse' : 'lock'}" data-a="next">${finished ? (L.steps[L.i + 1].t === 'done' ? '完成了 ✔' : '下一个 ▶') : `还差 ${st.need - st.done} 遍写合格`}</button></div>`;
+  PAD = createMaskPad(document.getElementById('pycv'), st.sym, { isPy: true, blind, faint: !blind && st.done > 0 });
+  if (st.done === 0) {
+    if (st.blindTest) say(`听音写拼音测试，请写出：${st.it.sound || st.it.char}`);
+    else say(`在四线三格里写拼音，写${st.need}遍，${st.it.kind === 'py' ? st.it.sound : st.it.char}`);
+  }
+}
+function checkPyWrite() {
+  const st = step(); if (!st || !PAD || st.passed) return;
+  const res = PAD.evaluate();
+  const wst = document.getElementById('wst');
+  if (res.ok) {
+    st.done++; fly(6); vibrate(40);
+    if (st.done >= st.need) {
+      st.passed = true;
+      if (st.blindTest) { L.total++; if (!st.missed) L.right++; }
+      say(praise(), '拼音写合格啦！');
+      renderWritePy(st);
+    } else {
+      say(`第${st.done}遍写合格了！再来写第${st.done + 1}遍，自己独立写出来`);
+      setTimeout(() => { if (step() === st) renderWritePy(st); }, 900);
+    }
+  } else {
+    st.missed = true; vibrate(100);
+    if (res.reason === 'empty') {
+      if (wst) { wst.className = 'wstatus err'; wst.textContent = '还没写呢，用手指在格子里写一写'; }
+      say('还没写呢，用手指在格子里写一写');
+    } else if (res.reason === 'off') {
+      if (wst) { wst.className = 'wstatus err'; wst.textContent = '有点写歪了，点“擦掉”顺着格子重新写'; }
+      say('有点写歪了，点擦掉重新写一遍');
+    } else {
+      if (wst) { wst.className = 'wstatus err'; wst.textContent = '还差一点点，把红点的地方补写上就合格啦'; }
+      say('还差一点点，把红点的地方补上就合格啦');
+    }
+  }
+}
+
+/* ---------- 写汉字（笔顺动画 + 连写多遍合格 + 末遍独立默写） ---------- */
+function renderWriteHz(st) {
+  const char = st.char, py = st.py, need = st.need, done = st.done;
+  const blind = st.blindTest || (need >= 2 && done === need - 1);
+  const finished = done >= need;
+  if (finished) st.passed = true;
+  const isEnd = L.steps[L.i + 1].t === 'done' || L.steps[L.i + 1].t === 'backstats';
+
+  app.innerHTML = `${progBar()}<div class="stage">
+    <div class="ask">✍️ ${st.blindTest ? '听音默写汉字' : `写一写 <span class="kai" style="font-size:40px">${ruby(char, py)}</span>`}</div>
+    ${repsHtml(done, need, st.blindTest || need >= 2)}
+    <div class="write" id="wbox"><div id="hw"></div></div>
+    <div class="wstatus ${finished ? 'ok' : ''}" id="wst">${finished ? '🏆 这个字写合格啦！点下方继续' : (blind ? `第 ${done + 1} 遍：不看灰字独立写一遍` : `第 ${done + 1} 遍：按笔顺一笔一笔写`)}</div>
+    <div class="row" id="wbtn">
+      <button class="btn ghost" data-a="wdemo">▶️ 看笔顺</button>
+      ${blind ? '<button class="btn ghost" data-a="wpeek">👀 提示</button>' : '<button class="btn ghost" data-a="wquiz">🔄 重写这遍</button>'}
+      <button class="btn ghost" data-a="replay">🔊 读音</button>
+    </div></div>
+    <div class="foot"><button class="btn ${finished ? 'pulse' : 'lock'}" data-a="next">${finished ? (isEnd ? '写完了 ✔' : '下一个 ▶') : `还差 ${need - done} 遍写合格`}</button></div>`;
+
+  if (finished) return;
+  mountHanziWriter(char, blind, done === 0 && !st.blindTest, () => {
+    st.done++;
+    fly(6); vibrate(40);
+    if (st.done >= st.need) {
+      st.passed = true;
+      if (st.blindTest) { L.total++; if (!st.missed) L.right++; }
+      say(praise(), `${char}字写合格啦！`);
+      renderWriteHz(st);
+    } else {
+      const nextBlind = st.need >= 2 && st.done === st.need - 1;
+      say(`第${st.done}遍合格！${nextBlind ? '最后一遍，自己独立写出来' : `再写第${st.done + 1}遍`}`);
+      setTimeout(() => { if (step() === st) renderWriteHz(st); }, 750);
+    }
+  });
+}
+
+/* ---------- 句子练写（在整句中逐个写合格核心高频字） ---------- */
+function renderWriteSnt(st) {
+  const it = st.it, wchars = it.wchars, ci = st.ci;
+  const finished = ci >= wchars.length;
+  if (finished) st.passed = true;
+  const curChar = finished ? '' : wchars[ci];
+  const cs = [...it.text], ps = it.wpy.split(' ');
+  const doneSet = new Set(wchars.slice(0, ci));
+  const strip = cs.map((c, idx) => {
+    const cls = c === curChar ? 'cur' : doneSet.has(c) ? 'done' : '';
+    return `<span class="${cls}">${ruby(c, ps[idx])}</span>`;
+  }).join('');
+  const isEnd = L.steps[L.i + 1].t === 'done';
+
+  app.innerHTML = `${progBar()}<div class="stage">
+    <div class="ask">✍️ 练写本句重点字（${Math.min(ci + 1, wchars.length)}/${wchars.length}）</div>
+    <div class="sstrip" data-a="replay">${strip}</div>
+    ${finished
+      ? `<div class="card" style="padding:24px"><div class="hint" style="font-size:28px;color:var(--ok);font-weight:800">🏆 这句话的重点字都写合格啦！</div><button class="btn blue say" data-a="replay" style="margin-top:8px">🔊 再读一遍整句</button></div>`
+      : `<div class="write" id="wbox"><div id="hw"></div></div>
+         <div class="wstatus" id="wst">写出句子里亮起来的字：${curChar}</div>
+         <div class="row" id="wbtn">
+           <button class="btn ghost" data-a="wdemo">▶️ 看笔顺</button>
+           <button class="btn ghost" data-a="wquiz">🔄 重写</button>
+           <button class="btn ghost" data-a="replay">🔊 读整句</button>
+         </div>`}
+  </div>
+  <div class="foot"><button class="btn ${finished ? 'pulse' : 'lock'}" data-a="next">${finished ? (isEnd ? '写完了 ✔' : '下一句 ▶') : `还剩 ${wchars.length - ci} 个字`}</button></div>`;
+
+  if (finished) return;
+  mountHanziWriter(curChar, false, true, () => {
+    st.ci++; fly(6); vibrate(40);
+    if (st.ci >= wchars.length) {
+      st.passed = true;
+      say(praise(), it.text);
+      renderWriteSnt(st);
+    } else {
+      say(`写对了，下一个字，${wchars[st.ci]}`);
+      setTimeout(() => { if (step() === st) renderWriteSnt(st); }, 700);
+    }
+  });
+}
+
+/* ---------- 通用汉字书写器（HanziWriter + 离线 MaskPad 严格判合格兜底） ---------- */
+let hzOnPass = null, hzCurChar = '';
+function mountHanziWriter(char, blind, showDemoFirst, onPass) {
+  hzOnPass = onPass; hzCurChar = char;
+  const box = document.getElementById('wbox'); if (!box) return;
+  const fallback = () => {
+    W = null;
+    box.innerHTML = '<canvas id="hzcv"></canvas>';
+    const btnRow = document.getElementById('wbtn');
+    if (btnRow) btnRow.innerHTML = `<button class="btn ghost" data-a="pyclear">🧽 擦掉</button>${blind ? '<button class="btn ghost" data-a="pypeek">👀 提示</button>' : ''}<button class="btn green" data-a="hzcheck">✅ 检查</button>`;
+    PAD = createMaskPad(document.getElementById('hzcv'), char, { isPy: false, blind });
+    say(blind ? `请写出这个字：${char}` : `跟着灰字描一描：${char}`);
+  };
+  if (!window.HanziWriter) return fallback();
+  const size = box.clientWidth - 6;
+  try {
+    W = HanziWriter.create('hw', char, {
+      width: size, height: size, padding: 14, showCharacter: false, showOutline: !blind,
+      strokeColor: '#333', outlineColor: '#D8D8D8', drawingColor: '#FF6A00', highlightColor: '#22B35E',
+      drawingWidth: 34, strokeAnimationSpeed: .75, delayBetweenStrokes: 420,
+      onLoadCharDataError: fallback
+    });
+    if (showDemoFirst) wDemo(true); else wQuiz();
+  } catch (e) { fallback(); }
+}
+function wDemo(auto) {
+  if (!W) return;
+  const at = L.i, w = W, st = step();
+  try { w.cancelQuiz(); } catch (e) {}
+  w.showOutline();
+  say(`先看看怎么写，${hzCurChar}`);
+  w.animateCharacter({
+    onComplete: () => {
+      if (auto && L && L.i === at && W === w) setTimeout(() => { if (L && L.i === at && W === w) wQuiz(); }, 450);
+    }
+  });
+}
+function wQuiz() {
+  if (!W) return;
+  const at = L.i, w = W, st = step();
+  const blind = st && (st.blindTest || (st.t === 'writehz' && st.need >= 2 && st.done === st.need - 1));
+  if (blind) w.hideOutline(); else w.showOutline();
+  if (!blind) say(`用手指按笔顺写出：${hzCurChar}`);
+  else say(`自己独立写出：${st.it.qvoice || hzCurChar}`);
+  w.quiz({
+    leniency: 1.55, showHintAfterMisses: 2, highlightOnComplete: true,
+    onComplete: () => {
+      if (!L || L.i !== at || W !== w) return;
+      if (hzOnPass) hzOnPass();
+    }
+  });
+}
+function wPeek() {
+  if (!W) return;
+  W.showOutline();
+  setTimeout(() => { if (W) W.hideOutline(); }, 2000);
+}
+function checkHzFallback() {
+  if (!PAD) return;
+  const res = PAD.evaluate();
+  const wst = document.getElementById('wst');
+  if (res.ok) { if (hzOnPass) hzOnPass(); }
+  else {
+    vibrate(100);
+    if (wst) { wst.className = 'wstatus err'; wst.textContent = res.reason === 'off' ? '有点写歪了，擦掉重写一遍' : '还有红点的地方没写全，补上就好'; }
+    say(res.reason === 'off' ? '有点写歪了，点擦掉重写一遍' : '还有红点没写全，补上就合格啦');
+  }
+}
+
+/* ---------- 完成 ---------- */
+function renderDone() {
+  const ratio = L.total ? L.right / L.total : 1;
+  const stars = ratio >= .9 ? 3 : ratio >= .6 ? 2 : 1;
+  let html;
+  if (L.review) {
+    L.steps.forEach(s => { if (s.it) grade(s.it.key, !s.missed); });
+    markDay(); save();
+    const shown = [...new Map(L.steps.filter(s => s.it).map(s => [s.it.key, s.it])).values()];
+    html = `<div class="stars">${'<span>⭐</span>'.repeat(stars)}</div><h1>复习完成！</h1>
+      <p class="hint">练了 <em>${L.total}</em> 题，一次就对 <em>${L.right}</em> 题</p>
+      <div class="got">${shown.map(it => `<span style="${it.kind === 'st' ? 'font-size:21px' : ''}">${label(it)}</span>`).join('')}</div>
+      <button class="btn wide green" data-a="review"><span class="emo">🔁</span>再复习一组</button>
+      <button class="btn wide ghost" data-a="home"><span class="emo">🏠</span>回首页</button>`;
+    say(`复习完成，真不错！一次就答对了${L.right}题`);
+  } else {
+    const les = L.les;
+    les.items.forEach(it => learnItem(it.key, L.miss[it.key]));
+    S.done[les.id] = Math.max(S.done[les.id] || 0, stars);
+    markDay(); save();
+    const nx = LESSONS[L.idx + 1];
+    html = `<div class="stars">${'<span>⭐</span>'.repeat(stars)}</div><h1>太棒了！</h1>
+      <p class="hint">这一课都认会写合格了：</p>
+      <div class="got">${les.items.map(it => `<span style="${it.kind === 'st' ? 'font-size:21px' : ''}">${label(it)}</span>`).join('')}</div>
+      ${nx ? `<button class="btn wide" data-a="lesson" data-v="${L.idx + 1}"><span class="emo">▶️</span>下一课</button>` : ''}
+      <button class="btn wide ghost" data-a="home"><span class="emo">🏠</span>回首页</button>`;
+    say(`太棒了！这一课学完并且都写合格了，得到${stars}颗星星。`);
+  }
+  app.innerHTML = `<div class="done">${html}</div>`;
+  fly(14, ['⭐', '🎉', '🌟', '🎊', '👏']);
+}
+
+/* ====================== 字音配对小游戏（无图，汉字配拼音） ====================== */
+let G = null;
+function startGame() {
+  enterSub(); cur = 'game';
+  let pool = learned('hz').map(k => ITEMS[k]);
+  if (pool.length < 4) pool = Object.values(ITEMS).filter(x => x.kind === 'hz');
+  const seen = new Set(), chosen = [];
+  for (const x of shuffle(pool)) {
+    if (chosen.length >= 4) break;
+    if (seen.has(x.py)) continue;
+    seen.add(x.py); chosen.push(x);
+  }
+  const cards = shuffle(chosen.flatMap(it => [
+    { id: it.key, type: 'hz', it, open: false, done: false },
+    { id: it.key, type: 'py', it, open: false, done: false }
+  ]));
+  G = { cards, first: -1, lock: false, pairs: 0 };
+  renderGame();
+  say('字音配对游戏，翻开卡片，把汉字和它正确的拼音配成一对');
+}
+function renderGame() {
+  if (!G) return;
+  const fin = G.pairs >= 4;
+  app.innerHTML = `${bar('字音配对')}<div class="stage">
+    <div class="ask">${fin ? '🎉 全部配对成功啦！' : `🃏 把字和拼音配对（${G.pairs} / 4）`}</div>
+    <div class="mgrid">${G.cards.map((c, i) => {
+      if (!c.open && !c.done) return `<button class="mcard back emo" data-a="flip" data-v="${i}">❓</button>`;
+      const inner = c.type === 'hz' ? `<span class="mc">${c.it.char}</span>` : `<span class="mp">${c.it.py}</span>`;
+      return `<button class="mcard ${c.done ? 'done' : 'open'}" data-a="flip" data-v="${i}">${inner}</button>`;
+    }).join('')}</div>
+    ${fin ? '<button class="btn wide green" data-a="game" style="margin-top:8px"><span class="emo">🔄</span>再玩一局</button>' : ''}
+  </div>`;
+}
+function flipCard(idx) {
+  if (!G || G.lock) return;
+  const c = G.cards[idx];
+  if (!c || c.open || c.done) return;
+  c.open = true; vibrate(20);
+  say(c.it.char);
+  if (G.first < 0) { G.first = idx; renderGame(); return; }
+  const a = G.cards[G.first]; G.first = -1;
+  renderGame();
+  if (a.id === c.id && a.type !== c.type) {
+    a.done = c.done = true; G.pairs++; fly(6); vibrate(40);
+    setTimeout(() => {
+      renderGame();
+      if (G && G.pairs >= 4) { markDay(); save(); fly(14, ['⭐', '🎉', '👏']); say('太棒了！全部配对成功！'); }
+      else say(praise(), c.it.qvoice || c.it.voice);
+    }, 350);
+  } else {
+    G.lock = true;
+    setTimeout(() => { a.open = c.open = false; if (G) { G.lock = false; renderGame(); } }, 1000);
+  }
+}
+
+/* ====================== 课程目录（4大分类 + 主题速达） ====================== */
+function renderMap(silent) {
+  enterSub(); cur = 'map';
+  const ni = nextLesson();
+  if (!mapTab) mapTab = ni >= 0 ? LESSONS[ni].tab : 'hz';
+  const pyN = LESSONS.filter(l => l.tab === 'py').length;
+  const spN = LESSONS.filter(l => l.tab === 'sp').length;
+  const hzN = LESSONS.filter(l => l.tab === 'hz').length;
+  const stN = LESSONS.filter(l => l.tab === 'st').length;
+  let sec = '', html = '';
+  LESSONS.forEach((l, i) => {
+    if (l.tab !== mapTab) return;
+    if (mapTab === 'hz' && mapCat !== '全部' && l.cat !== mapCat) return;
+    if (l.sec !== sec) { sec = l.sec; html += `<div class="sec">${sec}</div>`; }
+    const st = S.done[l.id];
+    const preview = l.kind === 'st' ? l.items[0].text + ' 等5句'
+      : l.kind === 'sp' ? l.items.map(x => `${x.sym}${x.char}`).join(' ')
+      : l.items.map(label).join(' ');
+    html += `<button class="les ${st ? 'fin' : ''} ${i === ni ? 'next' : ''}" data-a="lesson" data-v="${i}">
+      <span class="no">${st ? '✔' : i + 1}</span><div><b>${l.name}</b><small>${preview}</small></div>
+      <span class="st">${st ? '⭐'.repeat(st) : i === ni ? '👈' : ''}</span></button>`;
+  });
+  const qbar = mapTab === 'hz' ? `<div class="qchips">${HZ_CATS.map(c =>
+    `<button class="${mapCat === c ? 'on' : ''}" data-a="mcat" data-v="${c}">${c}</button>`).join('')}</div>` : '';
+  app.innerHTML = `${bar('全部课程')}
+    <div class="tabs">
+      <button class="${mapTab === 'py' ? 'on' : ''}" data-a="mtab" data-v="py">拼音(${pyN})</button>
+      <button class="${mapTab === 'sp' ? 'on' : ''}" data-a="mtab" data-v="sp">拼读(${spN})</button>
+      <button class="${mapTab === 'hz' ? 'on' : ''}" data-a="mtab" data-v="hz">认字(${hzN})</button>
+      <button class="${mapTab === 'st' ? 'on' : ''}" data-a="mtab" data-v="st">短句(${stN})</button>
+    </div>${qbar}<div class="list">${html}</div>`;
+  const n = app.querySelector('.les.next'); if (n) setTimeout(() => n.scrollIntoView({ block: 'center' }), 50);
+  if (!silent) say('全部课程，上面可以切换拼音、拼读、认字和读短句');
+}
+
+/* ====================== 字库 & 字卡详情弹窗 ====================== */
+function renderStats() {
+  enterSub(); cur = 'stats';
+  const hz = learned('hz'), py = learned('py'), st = learned('st');
+  const cell = k => { const it = ITEMS[k], r = S.items[k]; return `<button class="${r.w && r.lv <= 2 ? 'weak' : ''}" data-a="${it.kind === 'hz' ? 'inspect' : 'sayk'}" data-v="${k}"><i>${it.kind === 'hz' ? it.py : ''}</i><b>${label(it)}</b></button>`; };
+  app.innerHTML = `${bar('我的字库')}
+    <div class="statbox"><div><b>${hz.length}</b><span>认识的字</span></div><div><b>${py.length}</b><span>学会的拼音</span></div>
+    <div><b>${st.length}</b><span>会读的短句</span></div><div><b>${streak()}</b><span>连续学了几天</span></div></div>
+    ${hz.length ? `<div class="sec" style="margin:8px 20px 10px">📝 学会的字（点开看词组和练写）</div><div class="grid">${hz.map(cell).join('')}</div>` : ''}
+    ${py.length ? `<div class="sec" style="margin:8px 20px 10px">🔤 学会的拼音（点一点能听）</div><div class="grid">${py.map(cell).join('')}</div>` : ''}
+    ${!hz.length && !py.length ? '<p class="hint" style="padding:40px 20px">还没有学过的字，<br>先去学新课吧 📖</p>' : ''}`;
+  say(hz.length ? `你已经认识${hz.length}个字了，真了不起！` : '还没有学过的字，先去学新课吧');
+}
+function inspectChar(key) {
+  const it = ITEMS[key]; if (!it) return;
+  closeModal();
+  const pills = it.words.map(x => `<button class="wpill" data-a="sayt" data-v="${x.w}">${rubyPair(x.w, x.p, it.char)}</button>`).join('');
+  const m = document.createElement('div'); m.id = 'modal'; m.className = 'modal';
+  m.innerHTML = `<div class="box"><div class="card" style="box-shadow:none;padding:12px">
+      <div class="hztop" data-a="sayk" data-v="${key}" style="margin-top:4px">
+        <div class="py">${it.py}</div>
+        <div class="tzg"><span class="hz">${it.char}</span></div>
+      </div>
+      <div class="wpills">${pills}</div></div>
+    <div class="row">
+      <button class="btn blue" data-a="sayk" data-v="${key}"><span class="emo">🔊</span>听读音</button>
+      <button class="btn green" data-a="swrite" data-v="${key}"><span class="emo">✍️</span>练写</button>
+    </div>
+    <button class="btn ghost wide" data-a="closem">关闭</button></div>`;
+  m.addEventListener('click', e => { if (e.target === m) closeModal(); });
+  document.body.appendChild(m);
+  say(it.voice);
+}
+
+/* ====================== 设置 ====================== */
+function renderSettings() {
+  enterSub(); cur = 'settings';
+  const seg = (key, opts) => `<div class="seg">${opts.map(([v, t]) => `<button class="${String(S.set[key]) === String(v) ? 'on' : ''}" data-a="set" data-v="${key}|${v}">${t}</button>`).join('')}</div>`;
+  const hzTotal = Object.values(ITEMS).filter(i => i.kind === 'hz').length;
+  const stTotal = Object.values(ITEMS).filter(i => i.kind === 'st').length;
+  app.innerHTML = `${bar('家长设置')}<div class="set">
+    <div class="item"><b>✍️ 每个字练写几遍才合格</b>${seg('reps', [[2, '2 遍'], [3, '3 遍（推荐）'], [5, '5 遍']])}
+      <p>默认连写 3 遍（最后 1 遍不看灰字独立默写），全部合格才能进入下一个字。</p></div>
+    <div class="item"><b>🗣️ 说话声音（国内直连低延迟）</b>${seg('voice', [['qianranfa', '温暖女声★'], ['zhilingfa', '温柔女声'], ['xijunm', '温和男声'], ['baidu', '百度女声'], ['local', '手机自带']])}
+      <p>默认使用自然真人感语音，并支持百度语音与手机语音自动无缝切换。</p>
+      <div style="margin-top:12px"><button class="btn blue wide" data-a="testvoice"><span class="emo">🔊</span>试听声音</button></div></div>
+    <div class="item"><b>🐢 说话速度</b>${seg('spd', [['slow', '慢'], ['mid', '中'], ['fast', '快']])}</div>
+    <div class="item"><b>🔠 字体大小</b>${seg('size', [[1, '标准'], [1.12, '大'], [1.22, '特大']])}</div>
+    <div class="item"><b>📲 放到小米手机桌面</b><p>用<b>小米浏览器</b>打开本页 → 点底部“三横线”菜单 → 选“添加书签”或“添加到桌面”。以后直接点桌面图标就能学。</p></div>
+    <div class="item"><b>💾 备份与恢复进度</b><p>换浏览器或更新文件前，可复制进度码保存，之后粘贴就能恢复。</p>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" data-a="export">📋 复制进度</button><button class="btn ghost" data-a="import">📥 恢复进度</button></div>
+      <textarea class="ta" id="bk" rows="2" placeholder="点“复制进度”会生成备份码，恢复时粘贴到这里再点“恢复进度”" style="margin-top:10px"></textarea></div>
+    <div class="item"><b>🗑️ 重新开始</b><p>清空所有学习记录，从第一课重新开始。</p>
+      <div style="margin-top:12px"><button class="btn ghost wide" data-a="reset" style="color:var(--bad)">清空学习记录</button></div></div>
+    <p style="text-align:center;color:var(--sub);font-size:14px">共 ${LESSONS.length} 课 · ${hzTotal} 个日常高频字 · ${stTotal} 句生活短句</p>
+  </div>`;
+}
+
+/* ====================== 事件 ====================== */
+const A = {
+  start: () => renderHome(true),
+  home: () => goHome(),
+  today: () => { const i = nextLesson(); if (i < 0) { say('所有课程都学完了，真了不起！去复习吧'); toast('全部学完啦 🎉'); return; } startLesson(i); },
+  review: () => startReview(),
+  map: () => { mapTab = ''; renderMap(false); },
+  mtab: v => { mapTab = v; renderMap(true); },
+  mcat: v => { mapCat = v; renderMap(true); },
+  stats: () => renderStats(),
+  inspect: v => inspectChar(v),
+  swrite: v => startSingleWrite(v),
+  closem: () => closeModal(),
+  game: () => startGame(),
+  flip: v => flipCard(+v),
+  lesson: v => startLesson(+v),
+  next: () => next(),
+  prev: () => prev(),
+  pick: (v, el) => pick(v, el),
+  pickpy: (v, el) => pickPy(v, el),
+  replay: () => {
+    const st = step(); if (!st) return;
+    if (st.t === 'learn') say(...voiceOf(st.it));
+    else if (st.t === 'writepy') say(st.it.kind === 'py' ? st.it.sound : st.it.char);
+    else if (st.t === 'writehz') say(st.it.qvoice || st.it.voice);
+    else if (st.t === 'writesnt') say(st.it.text);
+    else say(...promptOf(st));
+  },
+  sayp: v => say(pySound(v)),
+  sayt: v => say(v),
+  sayk: v => say(...voiceOf(ITEMS[v])),
+  wdemo: () => wDemo(false),
+  wquiz: () => wQuiz(),
+  wpeek: () => wPeek(),
+  pyclear: () => { if (PAD) PAD.clear(); },
+  pypeek: () => { if (PAD) PAD.peek(); },
+  pycheck: () => checkPyWrite(),
+  hzcheck: () => checkHzFallback(),
+  set: v => { const [k, x] = v.split('|'); S.set[k] = (k === 'size' || k === 'reps') ? +x : x; badEng = {}; save(); applySize(); renderSettings(); if (k === 'voice' || k === 'spd') say('你好，一，一个的一，第一的一，我们一起来学识字吧。'); },
+  testvoice: () => say('你好！一，一个的一，第一的一，一天的一。今天去超市买菜花了二十元。'),
+  export: () => {
+    const code = JSON.stringify(S);
+    const ta = document.getElementById('bk'); if (ta) { ta.value = code; ta.select(); }
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => toast('已复制进度码 ✅')).catch(() => toast('请全选下方文本框复制'));
+    else toast('请全选下方文本框复制');
+  },
+  import: () => {
+    const ta = document.getElementById('bk');
+    try {
+      const o = JSON.parse((ta && ta.value || '').trim());
+      if (!o || typeof o !== 'object' || !o.items) throw 0;
+      S = { done: o.done || {}, items: o.items || {}, days: o.days || [], set: { ...S.set, ...(o.set || {}) } };
+      save(); applySize(); toast('进度已恢复 ✅'); goHome();
+    } catch (e) { toast('进度码格式不对，请检查'); }
+  },
+  reset: () => { if (confirm('确定要清空所有学习记录吗？')) { S.done = {}; S.items = {}; S.days = []; save(); toast('已清空'); goHome(); } }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const f = A[el.dataset.a]; if (f) f(el.dataset.v, el, e);
+});
+/* 设置按钮：长按 1.5 秒进入，防止误点 */
+let lp = null;
+app.addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-long]'); if (!el) return;
+  lp = setTimeout(() => { lp = null; vibrate(50); renderSettings(); }, 1500);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => app.addEventListener(t, e => {
+  if (lp && e.target.closest('[data-long]')) { clearTimeout(lp); lp = null; if (t === 'pointerup') toast('家长设置：请按住 1.5 秒'); }
+}));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { tok++; stopAudio(); } });
+
+applySize(); pickVoice();
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = pickVoice;
+renderSplash();
+</script>
+</body>
+</html>

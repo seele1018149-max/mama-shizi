@@ -1,0 +1,16 @@
+{
+  "name": "妈妈学识字",
+  "short_name": "妈妈学识字",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF6E9",
+  "theme_color": "#FF8A2B",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
